@@ -2,7 +2,7 @@
 (() => {
   const params = new URLSearchParams(location.search);
   const root = document.documentElement;
-  const lang = params.get('lang') || navigator.language;
+  const lang = params.get('lang') || 'en';
   root.lang = /^ru(?:-|$)/i.test(lang) ? 'ru' : 'en';
   const fromURL = location.hash.match(/^#(night|day|keeper)$/)?.[1] || params.get('time');
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;

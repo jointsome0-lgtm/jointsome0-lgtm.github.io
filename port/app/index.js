@@ -15,7 +15,7 @@ const phase={day:0,sunset:.533,night:1};
 const validNumber=(k,base,lo,hi)=>params.get(k)?.trim()&&Number.isFinite(Number(params.get(k)))?clamp(+params.get(k),lo,hi):base;
 const buttons=Array.from(document.querySelectorAll('[data-place]'));
 const pointer=new Map();
-let ru=/^ru/i.test(params.get('lang')||navigator.language),lang=+ru;
+let ru=/^ru(?:-|$)/i.test(params.get('lang')||'en'),lang=+ru;
 let wanted=houses.findIndex(d=>d.key===params.get('card'));
 let id=wanted>=0?2:Math.max(0,places.indexOf(params.get('view')));
 let automatic=!params.has('time')&&!params.has('sun');
