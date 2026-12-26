@@ -82,6 +82,7 @@ function clock(){
   }
   const home='../index.html?lang='+root.lang+'&time='+(id===3?'keeper':dusk>.65?'night':'day');
   $('return').href=home;$('original').href=home+'#cafe';
+  $('etch').href='../ink/index.html?lang='+root.lang+'&time='+(dusk>.62?'night':'day')+(holding?'&t=192':'');
   {
     const media=dusk>.67?'all':'not all',image=dusk>.67?'night.webp':dusk>.388?'dusk.webp':'day.webp';
     if($('noir').media!==media)$('noir').media=media;
@@ -100,6 +101,7 @@ function badge(){
   const main=t('stage')+' '+titles[id][lang]+'. '+(holding?t('held'):leads[id][lang]);
   canvas.setAttribute('aria-label',main);
   root.dataset.found=String(holding);
+  $('etch').href='../ink/index.html?lang='+root.lang+'&time='+(dusk>.62?'night':'day')+(holding?'&t=192':'');
 }
 function playback(){
   icon('pause',running?'stop':'play');

@@ -32,6 +32,12 @@ Each stamp opens a repository. The boat belongs to the town, the postbox carries
 - Turn pages with **←** and **→**. Close the book with **Esc**. Try ringing the little bronze bell or pressing **7** in the harbour or on the [lighthouse page](https://jointsome0-lgtm.github.io/#light). Listen, then watch the lamps.
 - Nina’s question and the keeper’s answer actually crossed a [harness-talk](https://github.com/jointsome0-lgtm/harness-talk) mailbox. The cat waits beside the fan for the length of [simple-serving’s idle timeout](https://github.com/jointsome0-lgtm/simple-serving/blob/main/docs/runbook.md#running-the-gateway).
 
+## 192 seconds in ink
+
+[Follow the letter](https://jointsome0-lgtm.github.io/ink/?lang=en&time=day&lens=1) · [Follow the boat](https://jointsome0-lgtm.github.io/ink/?lang=en&time=night&lens=1) · [По-русски](https://jointsome0-lgtm.github.io/ink/?lang=ru&lens=1)
+
+An animated diptych in the time it takes Oleg to reach the café. Slide the paper boat along the ruler to move through time. Look through the loupe as the first lines turn to crosshatching, then light. The [moving prints](ink/README.md) also work right here on GitHub.
+
 ## The short film
 
 [Watch in English](https://jointsome0-lgtm.github.io/?lang=en#film) · [Смотреть по-русски](https://jointsome0-lgtm.github.io/?lang=ru#film)

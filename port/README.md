@@ -14,7 +14,7 @@
 
 Nina folds a letter into a boat. The boat needs a lamp. The fishing boat has one to spare.
 
-[The pier · after dark](https://jointsome0-lgtm.github.io/port/?lang=en&time=night) · [A–192 · noon](https://jointsome0-lgtm.github.io/port/?lang=en&time=day&view=boat) · [Café Anchor · sunset](https://jointsome0-lgtm.github.io/port/?lang=en&time=sunset&view=cafe) · [The bell · night](https://jointsome0-lgtm.github.io/port/?lang=en&time=night&view=light)
+[Follow the lamp in ink](https://jointsome0-lgtm.github.io/ink/?time=night&lens=1) · [The pier · after dark](https://jointsome0-lgtm.github.io/port/?lang=en&time=night) · [A–192 · noon](https://jointsome0-lgtm.github.io/port/?lang=en&time=day&view=boat) · [Café Anchor · sunset](https://jointsome0-lgtm.github.io/port/?lang=en&time=sunset&view=cafe) · [The bell · night](https://jointsome0-lgtm.github.io/port/?lang=en&time=night&view=light)
 
 Drag to move, pinch or scroll to zoom. Try putting the mast light inside the paper sail. The little star will do it for you. Tap the clock for sunset. You can save your own view as a PNG, without the controls. The address remembers the view. This is a real 3D scene, not an animated painting.
 

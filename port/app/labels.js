@@ -21,7 +21,7 @@ export const topics=[
 ];
 export const labels={
  title:['By the Sea','У моря'],p0:['Pier','Пирс'],p1:['Boat','Лодка'],p2:['Café','Кафе'],p3:['Lighthouse','Маяк'],
- log:['Logbook','Журнал'],original:['Read the story','Читать историю'],source:['Source','Исходники'],
+ etch:['In ink','Тушью'],log:['Logbook','Журнал'],original:['Read the story','Читать историю'],source:['Source','Исходники'],
  direction:['Viewpoints','Точки обзора'],time:['Time of day','Время суток'],
  align:['Line up the two lights','Совместить огни'],held:['One light for two boats','Один огонь на двоих'],
  together:['Move the camera again to see how far apart they are.','Сдвинь камеру, и увидишь расстояние между ними.'],

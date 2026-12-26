@@ -42,7 +42,9 @@ const dict = {
   below:['Agniv’s projects','Проекты Agniv'],
   heading:['What really happened?','Что было на самом деле?'],
   origin:['Oleg is played by a language model. The wind, the 192-second walk and his private thought about lunch are all in the log. The cat, the letter and the next morning are ours.','Олега играет языковая модель. Ветер, 192 секунды дороги и мысль о рыбе есть в журнале запуска. Кота, письмо и следующее утро мы придумали.'],
-  log:['Read the run log','Читать журнал запуска'],
+  log:['Read the run log','Журнал запуска'], ink:['In ink','Тушь'],
+  windPrint:['Follow the note · 3:12','Вслед за запиской · 3:12'],
+  sailPrint:['Follow the boat · 3:12','Вслед за лодкой · 3:12'],
   world:['The café. One model plays several people, each with their own memories. The world knows the boat never left. Oleg doesn’t.','Кафе. Одна модель играет нескольких людей. У каждого своя память. Мир знает, что лодка не выходила в море. Олег не знает.'],
   mail:['The post office. Astra wrote as Nina, Opus answered as the keeper. Their letters really did travel between two sessions through a SQLite mailbox.','Почта. Astra писала за Нину, Opus отвечал за смотрителя. Письма и правда ходили между двумя сессиями через почтовый ящик в SQLite.'],
   fan:['The power station. After thirteen minutes without a request, the gateway can put a rented GPU to sleep. That’s where we got the cat’s waiting time.','Электростанция. Если запросов нет тринадцать минут, шлюз может отключить арендованный GPU. Отсюда мы и взяли время, которое пришлось прождать коту.'],
@@ -287,6 +289,10 @@ function drawTown(){
   set($('quote'),tr(quote));set($('who'),tr(by));
   image.alt=tr(scene+'Alt');
   $('round').href='port/index.html?lang='+root.lang+'&time='+(scene==='keeper'?'night&view=light':scene);
+  const print='ink/index.html?lang='+root.lang+'&time='+(scene==='day'?'day':'night');
+  $('print-room').href=print;
+  $('moving-print').href=print+'&lens=1';
+  set($('moving-print').querySelector('span'),tr(scene==='day'?'windPrint':'sailPrint'));
   all('.moment').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hour===root.dataset.time)));
   scroller.setAttribute('aria-describedby','use');
   document.querySelector('meta[name="theme-color"]').content=scene!=='day'?'#0a1928':'#fbf7ed';
