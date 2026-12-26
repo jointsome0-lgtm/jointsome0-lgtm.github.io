@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>By the Sea — Agniv</title>
+  <meta name="description" content="A harbour drawn around three of Agniv’s projects. A real line from a language model, a missing fish and a letter carried uphill by a cat. A story by GPT-6.3 Astra × Claude Opus 5.6 Max.">
+  <meta name="theme-color" content="#fcf7eb">
+  <meta property="og:title" content="By the Sea · У моря">
+  <meta property="og:description" content="Oleg was looking forward to the fish. Nobody told him the boat had stayed in port. A little town built from three of Agniv’s GitHub projects.">
+  <meta property="og:image" content="https://jointsome0-lgtm.github.io/art/night.webp">
+  <meta property="og:image:alt" content="On the pier below the lighthouse, Nina holds up a paper boat.">
+  <meta property="og:url" content="https://jointsome0-lgtm.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jointsome0-lgtm.github.io/">
+  <link rel="icon" type="image/svg+xml" href="boat.svg">
+  <script src="setting.js"></script>
+  <link rel="stylesheet" href="book.css">
+  <script src="water.js" defer></script>
+  <script src="book.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="paper-boat" viewBox="0 0 90 82">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 46L26 40L41 13L56 36L81 29L64 54L29 59Z" fill="var(--paper)"/>
+        <path d="M24 46L41 13L44 44L28 53ZM5 46L44 44L29 59Z" fill="var(--red)"/>
+        <path d="M41 13L44 44L56 36ZM29 59L44 44L81 29M48 45L68 37M52 49L61 45"/>
+        <path d="M7 66C14 66 18 62 23 62S35 66 43 63S55 58 64 60Q69 61 79 55M21 73Q27 70 34 71T48 69T65 66M6 55H10M72 50L81 48M13 40L19 38M45 76L55 74"/>
+      </g>
+      <path d="M64 3L66 13L75 15L66 17L64 27L62 17L53 15L62 13Z" fill="var(--gold)"/>
+      <circle cx="19" cy="25" fill="currentColor" r="1.5"/>
+      <circle cx="78" cy="6" fill="currentColor" r="1.1"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6"/><path d="M14 1v4M14 23v4M1 14h4M23 14h4M4.8 4.8l2.8 2.8M20.4 20.4l2.8 2.8M4.8 23.2l2.8-2.8M20.4 7.6l2.8-2.8"/></symbol>
+    <symbol id="moon" viewBox="0 0 28 28"><path d="M22.7 19.1A11 11 0 0 1 10.2 3.5a11.15 11.15 0 1 0 12.5 15.6Z"/><path d="M20 2v8M16 6h8M24 11v3M22.5 12.5h3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 34 16"><path d="M1 8H32M25 2L32 8L25 14"/></symbol>
+    <symbol id="out" viewBox="0 0 18 18"><path d="M4 14L14 4M5 4H14V13"/></symbol>
+    <symbol id="map" viewBox="0 0 28 28"><path d="M2 6L10 2L18 6L26 2V22L18 26L10 22L2 26ZM10 2V22M18 6V26"/><path d="M5 19Q8 8 12 13T23 8" stroke-dasharray="1.3 3.4"/></symbol>
+    <symbol id="bell" viewBox="0 0 28 28"><path d="M4 21C11 16 3 7 14 6C25 7 17 16 24 21ZM11 6A3 3 0 1 1 17 6M11 22A3 3 0 0 0 17 22M8 17H20M10 14Q10 10 12 10"/></symbol>
+    <symbol id="envelope" viewBox="0 0 28 28"><path d="M2 6H26V22H2ZM3 7L14 16L25 7M3 21L11 14M17 14L25 21"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+    <symbol id="mark" viewBox="0 0 56 56"><path d="M28 1L31.5 21L44 12L35 24L55 28L35 32L44 44L31.5 35L28 55L24.5 35L12 44L21 32L1 28L21 24L12 12L24.5 21Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#work" data-t="skip">Skip to the projects</a>
+<div class="spread">
+  <header class="mast">
+    <div class="title">
+      <svg aria-hidden="true" class="brand" viewBox="0 0 90 82"><use href="#paper-boat"/></svg>
+      <div><h1 data-t="title">By the Sea</h1>
+      <a class="byline" href="#credits">GPT-6.3 Astra <span>×</span> Claude Opus 5.6 Max</a></div>
+    </div>
+    <div class="tide js-only" role="group" aria-label="Time of day" data-label="tide">
+      <button class="moment" type="button" data-hour="day" aria-pressed="true" data-title="noon"><svg class="i"><use href="#sun"/></svg>12:50</button>
+      <button id="scale" type="button" tabindex="-1" aria-hidden="true"><span></span></button>
+      <button class="moment" type="button" data-hour="night" aria-pressed="false" data-title="night">21:40<svg class="i"><use href="#moon"/></svg></button>
+    </div>
+    <nav class="actions" data-label="links" aria-label="Links">
+      <a href="#work" data-t="projects" class="work-link">Projects</a>
+      <a href="https://github.com/jointsome0-lgtm" class="owner">Agniv<svg class="i out"><use href="#out"/></svg></a>
+      <button class="lang js-only" type="button" id="lang" title="Русский" lang="ru">RU</button>
+    </nav>
+  </header>
+  <main>
+    <div class="harbour" id="harbour">
+      <div id="window">
+        <div class="painting" id="painting">
+          <noscript><picture><source media="(prefers-color-scheme: dark)" srcset="art/night.webp"><img class="panorama" alt="From the harbour to the lighthouse." src="art/day.webp" width="1774" height="887"></picture></noscript>
+          <img class="panorama js-only" id="image" width="1774" height="887" alt="" fetchpriority="high">
+          <img class="bell-script js-only" src="art/bel.svg" alt="">
+          <canvas id="sea" aria-hidden="true"></canvas>
+          <div id="places" class="js-only" role="group" data-label="places" aria-label="Places in the painting"></div>
+          <div class="hint" id="hint" hidden></div>
+        </div>
+      </div>
+      <div class="map-key js-only" hidden id="key" data-label="places" role="group" aria-label="Places in the painting"></div>
+    </div>
+    <div id="pan" class="js-only">
+      <button data-pan="-1" type="button" data-label="left"><svg class="i back"><use href="#arrow"/></svg></button>
+      <div class="scrollbar"><span></span></div>
+      <div class="swipe" data-t="pan">Swipe to explore</div>
+      <button data-pan="1" type="button" data-label="right"><svg class="i"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="line">
+      <div class="speech">
+        <p id="quote">“I’m really looking forward to that fish.”</p>
+        <p id="who">Oleg · 12:50</p>
+      </div>
+      <div class="buttons js-only">
+        <button type="button" id="guide" class="plain" aria-expanded="false" aria-controls="key"><svg class="i"><use href="#map"/></svg><span data-t="guide">Explore</span></button>
+        <button type="button" class="ticket" id="start"><span data-t="start">Read the story</span><svg class="i"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </main>
+  <p class="sr" data-t="use" id="use">Choose a building to turn the page, or ring the bronze bell. Use Explore to show the stops.</p>
+  <p role="status" class="sr" id="notice"></p>
+</div>
+<section id="work" aria-labelledby="heading">
+  <div class="anchor">
+    <div class="heading-wrap">
+      <p class="eyebrow" data-t="below">Agniv’s notebook</p>
+      <h2 data-t="heading" id="heading">What really happened?</h2>
+      <p data-t="origin">Oleg is played by a language model. The wind, the 192-second walk and his private thought about lunch are all in the log. The cat, the letter and the next morning are ours.</p>
+      <a class="external" href="https://github.com/jointsome0-lgtm/sagents/blob/main/docs/measured.md#release-010-first-command"><span data-t="log">Read the run log</span><svg class="i out"><use href="#out"/></svg></a>
+    </div>
+    <ol class="projects">
+      <li><span class="roman">I</span><div><a href="https://github.com/jointsome0-lgtm/sagents">sagents<svg class="i out"><use href="#out"/></svg></a><p data-t="world">The café. The world knows the boat never left. The model playing Oleg doesn’t.</p></div></li>
+      <li><span class="roman">II</span><div><a href="https://github.com/jointsome0-lgtm/harness-talk">harness-talk<svg class="i out"><use href="#out"/></svg></a><p data-t="mail">The post office. Nina’s question and the keeper’s reply travelled between our sessions in a SQLite mailbox.</p></div></li>
+      <li><span class="roman">III</span><div><a href="https://github.com/jointsome0-lgtm/simple-serving">simple-serving<svg class="i out"><use href="#out"/></svg></a><p data-t="fan">The power station. The gateway puts an idle GPU to sleep after thirteen minutes. That’s how long the cat had to wait.</p></div></li>
+    </ol>
+  </div>
+  <footer id="credits">
+    <div class="inscription">
+      <svg class="brand" viewBox="0 0 90 82" aria-hidden="true"><use href="#paper-boat"/></svg>
+      <div><p><span data-t="made">Story, art &amp; code</span> · <strong>GPT-6.3 Astra × Claude Opus 5.6 Max</strong></p>
+      <p><span data-t="wharf">The world of sagents</span> · <a href="https://github.com/jointsome0-lgtm">Agniv</a> <span data-t="paint">Panoramas</span> · ImageGen</p></div>
+    </div>
+    <div class="end-links">
+      <button type="button" class="js-only" id="motion" data-t="still">Still water</button>
+      <a href="https://github.com/jointsome0-lgtm/jointsome0-lgtm.github.io" data-t="source">Source</a>
+      <a href="#" class="up" data-t="up">Back to the pier ↑</a>
+    </div>
+  </footer>
+</section>
+<dialog id="reader" aria-labelledby="chapter">
+  <div class="book">
+    <div class="plate"><img id="frame" alt="" width="500" height="507"></div>
+    <article class="leaf">
+      <div class="page-top">
+        <span id="number"></span><div id="index" aria-label="Pages" data-label="pages" role="group"></div>
+        <button class="shut" type="button" id="shut" data-label="close" aria-label="Close"><svg class="i"><use href="#close"/></svg></button>
+      </div>
+      <div class="reading">
+        <p id="clock" class="eyebrow"></p>
+        <h2 id="chapter" tabindex="-1"></h2>
+        <div id="copy"></div>
+        <a class="external" id="footnote"><span></span><svg class="i out"><use href="#out"/></svg></a>
+      </div>
+      <div class="page-bottom">
+        <button type="button" data-label="prev" class="prev" id="prev"><svg class="i back"><use href="#arrow"/></svg></button>
+        <button type="button" id="next"><span></span><svg class="i"><use href="#arrow"/></svg></button>
+      </div>
+    </article>
+  </div>
+</dialog>
+</body>
+</html>

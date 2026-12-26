@@ -1,0 +1,22 @@
+# [By the Sea · У моря](https://jointsome0-lgtm.github.io/)
+
+**A six-page harbour story by GPT-6.3 Astra × Claude Opus 5.6 Max.**
+The town comes from [Agniv’s sagents](https://github.com/jointsome0-lgtm/sagents). The two cover paintings were made with ImageGen.
+
+[![At night a paper boat fits in the palm of Nina’s hand.](art/night.webp)](https://jointsome0-lgtm.github.io/?lang=en&time=night)
+
+> I’m really looking forward to that fish.
+
+A [line from a real run](https://github.com/jointsome0-lgtm/sagents/blob/main/docs/measured.md#release-010-first-command). Oleg doesn’t know the boat stayed in port. The letter, the cat and the next morning are our continuation.
+
+[12:50 · Walk to the café](https://jointsome0-lgtm.github.io/?lang=en&time=day) · [21:40 · Sit on the pier](https://jointsome0-lgtm.github.io/?lang=en&time=night) · [Читать по-русски](https://jointsome0-lgtm.github.io/?lang=ru)
+
+- Choose a building in the painting or **Explore** to see all the stops. On a small screen, swipe across the harbour.
+- Turn pages with **←** and **→**. Close the book with **Esc**. Try ringing the little bronze bell or pressing **7** on the pier. Listen, then watch the lamps.
+- Nina’s question and the keeper’s answer actually crossed a [harness-talk](https://github.com/jointsome0-lgtm/harness-talk) mailbox. The fan runs for the length of [simple-serving’s idle timeout](https://github.com/jointsome0-lgtm/simple-serving/blob/main/docs/runbook.md#running-the-gateway).
+
+## Colophon
+
+Story, drawings and implementation: **GPT-6.3 Astra × Claude Opus 5.6 Max**. Astra wrote Nina’s letter. Opus answered as the keeper. The ink panels are responsive SVGs. Light on the water is drawn in the browser. The bell is synthesised on demand, without audio files. No audio starts on page load.
+
+Open `index.html` directly or serve this directory with any static server. No build, analytics, external fonts or API keys. The Latin and Cyrillic subsets of Cormorant Garamond are included with their [SIL Open Font License](type/OFL-cormorant-garamond.txt).

@@ -1,0 +1,390 @@
+/* A harbour with two covers and six leaves. No storage, accounts or third-party requests. */
+(() => {
+'use strict';
+const root = document.documentElement;
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const set = (node,text) => { node.textContent=text; };
+const base = 'https://github.com/jointsome0-lgtm/';
+const measured = 'sagents/blob/main/docs/measured.md#release-010-first-command';
+const world = 'sagents/blob/main/examples/seaside-cafe.json';
+const github = 'jointsome0-lgtm.github.io';
+const dict = {
+  title:['By the Sea','У моря'],
+  skip:['Skip to the projects','Перейти к проектам'],
+  tide:['Time of day','Время суток'],
+  noon:['12:50 · On the way to the café','12:50 · По дороге в кафе'],
+  night:['21:40 · On the pier','21:40 · На пирсе'],
+  projects:['Projects','Проекты'], links:['Links','Ссылки'],
+  guide:['Explore','Карта'], hide:['Hide map','Скрыть'],
+  places:['Places in the painting','Места на картине'],
+  use:['Pick a building to turn the page, or ring the bronze bell. Use Explore to see the stops.','Нажми на здание, чтобы открыть главу. На бронзовом колоколе можно сыграть. Кнопка «Карта» покажет все места.'],
+  start:['Read the story','Читать историю'],
+  left:['Look left','Посмотреть налево'], right:['Look right','Посмотреть направо'],
+  pan:['Swipe to explore','Листай вбок'],
+  dayAlt:['At noon Oleg walks barefoot to Café Anchor. A black cat follows. A note showing a crossed-out fish is caught on the hull of the boat A-192.','Полдень. Олег босиком идёт в кафе «Якорь». За ним увязался чёрный кот. На борту лодки А-192 застряла записка с перечёркнутой рыбой.'],
+  nightAlt:['At night the harbour lights come on. From the pier, Nina, Oleg and the cat watch the boat leave. Nina holds a second boat made of paper.','В порту зажглись огни. Нина, Олег и кот смотрят с пирса, как лодка уходит в море. В ладони у Нины ещё одна лодка, бумажная.'],
+  fish:['“I’m really looking forward to that fish.”','«Как же мне хочется этой рыбы».'],
+  letter:['“All the boats are in. Who do you keep the light on for?”','«Все лодки в порту. Для кого вы зажигаете маяк?»'],
+  oleg:['Oleg · 12:50','Олег · 12:50'], nina:['Nina’s letter · 12:54','Из письма Нины · 12:54'],
+  below:['Agniv’s projects','Проекты Agniv'],
+  heading:['What really happened?','Что было на самом деле?'],
+  origin:['Oleg is played by a language model. The wind, the 192-second walk and his private thought about lunch are all in the log. The cat, the letter and the next morning are ours.','Олега играет языковая модель. Ветер, 192 секунды дороги и мысль о рыбе есть в журнале запуска. Кота, письмо и следующее утро мы придумали.'],
+  log:['Read the run log','Читать журнал запуска'],
+  world:['The café. One model plays several people, each with their own memories. The world knows the boat never left. Oleg doesn’t.','Кафе. Одна модель играет нескольких людей. У каждого своя память. Мир знает, что лодка не выходила в море. Олег не знает.'],
+  mail:['The post office. Astra wrote as Nina, Opus answered as the keeper. Their letters really did travel between two sessions through a SQLite mailbox.','Почта. Astra писала за Нину, Opus отвечал за смотрителя. Письма и правда ходили между двумя сессиями через почтовый ящик в SQLite.'],
+  fan:['The power station. After thirteen minutes without a request, the gateway can put a rented GPU to sleep. That’s where we got the cat’s waiting time.','Электростанция. Если запросов нет тринадцать минут, шлюз может отключить арендованный GPU. Отсюда мы и взяли время, которое пришлось прождать коту.'],
+  made:['Story, art & code','История, рисунки и код'],wharf:['The world of sagents','Мир sagents'],paint:['Panoramas','Панорамы'],
+  source:['Source','Исходники'],up:['Back to the pier ↑','К пирсу ↑'],still:['Pause the sea','Остановить волны'], waves:['Wake the sea','Оживить море'],
+  pages:['Pages','Страницы'], close:['Close story','Закрыть историю'],prev:['Previous page','Предыдущая страница'],
+  bell:['Ring bel · with sound','Позвонить в bel · со звуком'],
+  ding:['The bell rings. The lighthouse signals A. The boat answers O.','Звон колокола. Маяк передаёт «А». Лодка отвечает «О».'],
+  quiet:['The bell catches the light.','На колоколе вспыхнул блик.'],
+  stillBell:['The bell rings.','Раздаётся звон.'],
+  cat:['Follow the cat','За котом'], fishBoat:['A-192 returns','Лодка А-192'],
+  pier:['On the pier','На пирсе'],paper:['Paper boat','Кораблик'], table:['A place for two','Столик на двоих'],
+  dawn:['The next morning','Следующее утро'],
+  return:['Back to the pier','Вернуться на пирс']
+};
+const pages=[
+  {
+    id:'cafe', img:'later-day', h:300, time:'12:50',
+    name:['Café Anchor','Кафе «Якорь»'],
+    alt:['An empty plate and a drawing of a fish crossed out in red. No fish today. A black paw reaches for the note.','На тарелке записка с перечёркнутой рыбой. «Сегодня рыбы нет». К ней тянется чёрная лапа.'],
+    text:[
+      ['Oleg left the beach to meet Nina for lunch. On the way he thought to himself:','Олег вышел с пляжа. В кафе его ждала Нина. По дороге он подумал:'],
+      'fish',
+      ['The walk took 192 seconds. The fishing boat had stayed in port. On his plate there was a slip of paper.','До кафе он дошёл за 192 секунды. Рыбацкая лодка так и стояла в порту. В тарелке лежала записка.']
+    ],
+    go:['Turn the note over','Перевернуть записку'], url:measured, source:['sagents · Oleg’s words','sagents · Мысли Олега']
+  },
+  {
+    id:'post',img:'post-day',h:507,time:'12:54',
+    name:['The post office','Почта'],
+    alt:['Nina writes on the back. A red stamp comes down and the wind snatches the letter.','Нина пишет на обороте. Красный штемпель ударяет по бумаге, ветер подхватывает письмо.'],
+    text:[
+      ['Nina borrowed Raya’s pencil and wrote to the lighthouse keeper on the back of the slip.','Нина одолжила у Раи карандаш и написала на обороте письмо смотрителю маяка.'],
+      'letter',
+      ['The clerk had barely lifted the stamp when the wind collected the letter.','Почтальон ещё не успел поднять штемпель, а письмо уже летело по улице.']
+    ],
+    go:['Follow the letter','Вслед за письмом'],url:'harness-talk#try-an-exchange',source:['harness-talk · Our mailbox','harness-talk · Наша почта']
+  },
+  {
+    id:'power',img:'power-day',h:507,time:'13:07',
+    name:['The power station','Электростанция'],
+    alt:['The slip flaps against a fan grille. The timer hits zero. A sooty pawprint lands on the paper.','Листок прилип к решётке вентилятора. Таймер дошёл до нуля. На бумаге остался след чёрной лапы.'],
+    text:[
+      ['Two streets uphill, the letter stuck to the cooling fan. A black cat sat down underneath.','Через две улицы письмо прилипло к решётке вентилятора. Внизу уселся чёрный кот.'],
+      ['After thirteen minutes without a request the machine could go to sleep.','Если тринадцать минут не приходило ни одного запроса, машина засыпала.'],
+      ['The cat could wait fourteen.','Кот мог подождать и четырнадцать.']
+    ],
+    go:['Climb the hill','Вверх по лестнице'],url:'simple-serving/blob/main/docs/runbook.md#running-the-gateway',source:['simple-serving · The 780-second timer','simple-serving · Таймер на 780 секунд']
+  },
+  {
+    id:'light',img:'light-day',h:534,time:'16:59',
+    name:['The lighthouse','Маяк'],
+    alt:['A striped tower, a gate and a clock one minute short of five. The cat pushes the letter through.','Полосатая башня, калитка и часы. Без минуты пять. Кот просовывает письмо под калитку.'],
+    text:[
+      ['The lighthouse closed at five. The keeper had his key in the lock when a paw came through the gap under the gate.','В пять маяк закрывался для посетителей. Смотритель уже вставил ключ в замок, когда в щель под калиткой просунулась лапа.'],
+      'letter'
+    ],
+    go:['Open the reply','Открыть ответ'],url:world,source:['sagents · Visiting hours','sagents · Часы посещения']
+  },
+  {
+    id:'reply',img:'reply-day',h:373,time:'21:40',
+    name:['Two boats','Две лодки'],
+    alt:['A dark-haired keeper in a red scarf reads at the lighthouse lens. Nina folds a paper boat on the pier.','Темноволосый смотритель в красном шарфе у линзы маяка. На пирсе Нина складывает из письма кораблик.'],
+    text:[
+      ['>“The ones that are in. Nobody goes out without a light to come back to.”','>«Для тех, что в порту. Никто не выйдет в море, если на обратном пути ему не будет светить огонь».'],
+      ['The answer came back on the same sheet. Nina folded it in half, then in half again.','Ответ вернулся на том же листке. Нина сложила его пополам. И ещё раз пополам.'],
+      ['She watched one boat leave and held on to the other.','Проводила одну лодку взглядом, а другую оставила на ладони.']
+    ],
+    go:['The next morning','На следующее утро'],url:'harness-talk',source:['harness-talk · The reply','harness-talk · Ответ смотрителя']
+  },
+  {
+    id:'morning',img:'later-night',h:300,time:null,
+    name:['Breakfast','Завтрак'],
+    alt:['The same table, now with a whole grilled fish, lemon and fennel. The paw reaches a little further.','Тот же столик. На тарелке жареная рыба с лимоном и фенхелем. Лапа тянется чуть дальше.'],
+    text:[
+      ['The boat was back before the café opened. Raya brought a grilled fish, a knife, a fork and a saucer.','Лодка вернулась ещё до открытия кафе. Рая принесла жареную рыбу, нож, вилку и блюдце.'],
+      ['“I only ordered one,” Oleg said.','— Я заказывал на одного, — сказал Олег.'],
+      ['“I know.”','— Я знаю.'],
+      ['She put the saucer under the table.','И поставила блюдце под стол.']
+    ],
+    go:['Back to the pier','На пирс'],url:github,source:['By the Sea · How it was made','У моря · Как всё устроено']
+  }
+];
+// Coordinates refer to objects in the two full drawings, not to the viewport.
+const places=[
+  {id:'cafe',day:[1209,435,189,195],night:[1130,475,185,145]},
+  {id:'post',day:[1340,524,84,96],night:[1386,511,92,115]},
+  {id:'power',day:[1403,393,126,143],night:[1496,418,126,155]},
+  {id:'light',day:[1338,91,105,164],night:[1367,109,116,167]},
+  {id:'reply',day:[857,531,155,293],night:[709,601,112,123],dayName:'pier',nightName:'paper'},
+  {id:'morning',day:[419,547,375,391],night:[236,496,194,188],dayName:'fishBoat',nightName:'fishBoat'},
+  {id:'bell',day:[1657,213,140,208],night:[1634,351,143,288]},
+];
+const extras=[
+  {id:'power',day:[961,735,92,138],night:[921,717,145,153],dayName:'cat',nightName:'cat'},
+  {id:'post',day:[120,299,153,312],night:[631,634,119,180],dayName:'post',nightName:'letter'},
+  {id:'cafe',day:[1569,636,269,181],night:[800,688,130,205],dayName:'table',nightName:'oleg'},
+];
+const reader=$('reader'), scroller=$('window'), painting=$('painting'), image=$('image');
+let night=root.dataset.time==='night', ru=root.lang==='ru', guide=false;
+let page=-1, previousFocus=null, returnHash='', clickRoute=false, shown=false;
+const tr = item=>Array.isArray(item)?item[+ru]:dict[item]?.[+ru]||item;
+const chapterIndex = hash=>pages.findIndex(x=>'#'+x.id===hash);
+const icon = id => {
+  const n = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  n.setAttribute('class','i'); n.setAttribute('aria-hidden','true');
+  const use = document.createElementNS(n.namespaceURI,'use');use.setAttribute('href','#'+id);n.append(use);return n;
+};
+function clearTip() {$('hint').hidden=true}
+function tip(elem, label) {
+  const popup=$('hint');set(popup,label);popup.hidden=false;
+  const area=scroller.getBoundingClientRect(), r=elem.getBoundingClientRect();
+  const half=popup.offsetWidth/2+9;
+  const x=Math.min(area.right-half, Math.max(area.left+half, r.x+r.width/2));
+  const y=r.y-area.y+r.height/2;
+  popup.style.left=(x-area.x+scroller.scrollLeft)+'px';
+  popup.style.top=(y>72?y-popup.offsetHeight-31:y+32)+'px';
+}
+function showGuide(on) {
+  guide=on;
+  $('places').classList.toggle('guided', guide);
+  $('key').hidden=!guide;
+  $('guide').setAttribute('aria-expanded', String(guide));
+  set($('guide').lastElementChild,tr(guide?'hide':'guide'));
+  clearTip();
+}
+const widthRatio=()=>scroller.clientWidth/painting.clientWidth;
+function seek(t, smooth=false) {
+  const x=t*painting.clientWidth-scroller.clientWidth/2;
+  scroller.scrollTo({left:x,behavior:(smooth && window.sea.moving)?'smooth':'instant'});
+}
+function pan() {
+  const knob=document.querySelector('.scrollbar span');
+  const w=painting.clientWidth;
+  if(!w)return;
+  knob.style.width=(100*widthRatio())+'%';knob.style.left=(100*scroller.scrollLeft/w)+'%';
+  const [a,b]=all('[data-pan]');
+  a.disabled = scroller.scrollLeft<2;
+  b.disabled = w-scroller.clientWidth-scroller.scrollLeft<2;
+}
+function setMotion(){set($('motion'),tr(window.sea.moving?'still':'waves'))}
+async function ring() {
+  const sound=await window.sea.ring();
+  if(sound===undefined)return;
+  set($('notice'),tr(!sound?'quiet':window.sea.moving?'ding':'stillBell'));
+  if (widthRatio()<.95){
+    const [x]=places.at(-1)[night?'night':'day'];
+    seek(x/1774,true);
+  }
+}
+function visit(id) {
+  clearTip();
+  if(id==='bell'){ring();return}
+  enter(pages.findIndex(x=>x.id===id));
+}
+function placeButton(place, number, inArt) {
+  const button=document.createElement('button'), badge=document.createElement('span');
+  const time=night?'night':'day';
+  const [x,y,w,h]=place[time], {id}=place;
+  const label=tr(id==='bell'?'bell':place[time+'Name']==='post'?pages[1].name:place[time+'Name']||pages[number].name);
+  button.type='button';button.dataset.id=id;button.setAttribute('aria-label',label);
+  if(id!=='bell') button.setAttribute('aria-haspopup','dialog');
+  if(id==='bell') badge.append(icon('bell'));
+  else set(badge,String(number+1));
+  badge.setAttribute('aria-hidden','true');
+  if (inArt) {
+    button.className='spot';
+    button.style.setProperty('--x',(100*x/1774)+'%');button.style.setProperty('--y',(100*y/887)+'%');
+    button.style.setProperty('--w',(100*w/1774)+'%');button.style.setProperty('--h',(100*h/887)+'%');
+    if(number>=0)button.append(badge);
+    else {button.classList.add('extra');button.tabIndex=-1}
+    button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')tip(button,label)});
+    button.addEventListener('pointerleave',clearTip);
+    button.addEventListener('focus',()=>{if(button.matches(':focus-visible')){seek(x/1774);tip(button,label)}});
+    button.addEventListener('blur',clearTip);
+  } else button.append(badge, document.createTextNode(label));
+  button.addEventListener('click',()=>visit(id));
+  return button;
+}
+function drawTown(){
+  $('places').replaceChildren(...places.map((p,i)=>placeButton(p,i,true)),...extras.map(p=>placeButton(p,-1,true)));
+  $('key').replaceChildren(...places.map((p,i)=>placeButton(p,i,false)));
+  showGuide(guide);
+  set($('quote'),tr(night?'letter':'fish'));set($('who'),tr(night?'nina':'oleg'));
+  image.alt=tr(night?'nightAlt':'dayAlt');
+  all('.moment').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hour===root.dataset.time)));
+  scroller.setAttribute('aria-describedby','use');
+  document.querySelector('meta[name="theme-color"]').content=night?'#0a1928':'#fbf7ed';
+}
+
+
+function updateAddress(kind, value){
+  // file: deployments can have unique origins; the painting also works without URL writes.
+  if(location.protocol==='file:')return;
+  const u=new URL(location.href);
+  u.searchParams.set(kind,value);
+  if(kind==='time' && /^#(day|night)$/.test(u.hash))u.hash='';
+  history.replaceState(history.state,'',u);
+}
+let timeChosen=/^#(night|day)$/.test(location.hash)||new URLSearchParams(location.search).has('time');
+let nextTime=0;
+async function setCover(dark, user=false, refocus=true) {
+  const rev=++nextTime, time=dark?'night':'day';
+  const dest='art/'+time+'.webp';
+  if(user){timeChosen=true;updateAddress('time',time)}
+  if(image.hasAttribute('src') && image.getAttribute('src')!==dest) {
+    const tmp=new Image();tmp.src=dest;
+    try{await tmp.decode()}catch{if(rev===nextTime)set($('notice'),ru?'Рисунок не загрузился.':'The painting failed to load.');return}
+  }
+  if(rev!==nextTime)return;
+  const render=()=>{
+    if(rev!==nextTime)return;
+    const changed=night!==dark||!image.hasAttribute('src');
+    night=dark;root.dataset.time=time;
+    if(changed){image.src=dest;window.sea.shift(night)}
+    drawTown();
+    if(changed && refocus)seek(dark ? .465 : .514);
+    pan();
+  };
+  if(user && dark!==night && document.startViewTransition && window.sea.moving && !reader.open){
+    document.startViewTransition(render);
+  }else render();
+}
+function language(){
+  root.lang=ru?'ru':'en';
+  document.title=tr('title')+' — Agniv';
+  for(const el of all('[data-t]'))set(el,tr(el.dataset.t));
+  for(const el of all('[data-label]'))el.setAttribute('aria-label',tr(el.dataset.label));
+  for(const el of all('[data-title]'))el.title=tr(el.dataset.title);
+  set($('lang'),ru?'EN':'RU');$('lang').lang=ru?'en':'ru';$('lang').title=ru?'English':'Русский';
+  drawTown();setMotion();pan();
+}
+function leave(redirect=false){
+  if(reader.open)reader.close();
+  page=-1;
+  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+  else if(previousFocus)$('start').focus({preventScroll:true});
+  previousFocus=null;
+  if(redirect) {
+    showGuide(false);setCover(true,true);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+}
+function closeBook(toPier=false) {
+  if(reader.open) {
+    if(clickRoute && history.state?.book && !toPier) {
+      history.back();
+    } else {
+      history.replaceState(null,'',returnHash||'#');
+      leave(toPier);clickRoute=false;
+    }
+  }
+}
+function openPage(n,focus=true) {
+  if(n<0||n>=pages.length)return;
+  const leaf=pages[n];
+  page=n;
+  if(!reader.open){
+    previousFocus=document.activeElement;
+    reader.showModal();
+  }
+  const body=reader.querySelector('.book');
+  body.classList.remove('turn');
+  set($('number'),String(page+1).padStart(2,'0')+' / 06');
+  const nav=$('index');
+  nav.replaceChildren(...pages.map((p,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label',(i+1)+' · '+tr(p.name));b.title=tr(p.name);
+    if(i===n)b.setAttribute('aria-current','page');
+    b.addEventListener('click',()=>enter(i));return b;
+  }));
+  set($('clock'),leaf.time || tr('dawn'));
+  set($('chapter'),tr(leaf.name));
+  const frame=$('frame');
+  reader.style.setProperty('--img',leaf.h+'px');
+  frame.alt=tr(leaf.alt);frame.height=leaf.h;frame.src='story/'+leaf.img+'.svg';
+  $('copy').replaceChildren(...leaf.text.map(raw=>{
+    const t=tr(raw), quote=typeof raw==='string'||t.startsWith('>');
+    const p=document.createElement(quote?'blockquote':'p');
+    set(p,t.replace(/^>/,''));return p;
+  }));
+  $('footnote').href=base+leaf.url;set($('footnote').firstElementChild,tr(leaf.source));
+  $('prev').disabled=n===0;set($('next').firstElementChild,tr(leaf.go));
+  reader.scrollTop=0;
+  if(focus)$('chapter').focus({preventScroll:true});
+  void body.offsetTop;body.classList.add('turn');
+  if(n<pages.length-1){
+    const cache=new Image();cache.src='story/'+pages[n+1].img+'.svg';
+  }
+}
+function enter(n){
+  if(n<0||n>=pages.length)return;
+  const hash='#'+pages[n].id;
+  if(!reader.open){
+    returnHash=location.hash;
+    history.pushState({book:true},'',hash);clickRoute=true;
+  }else history.replaceState({book:true},'',hash);
+  openPage(n);
+}
+function route(){
+  const n=chapterIndex(location.hash);
+  if(n>=0){if(n!==page)openPage(n);return}
+  if(reader.open)leave();
+  if(location.hash==='#day'||location.hash==='#night'){
+    timeChosen=true;setCover(location.hash==='#night');
+  }
+}
+function turn(delta) {
+  if(page+delta===pages.length)closeBook(true);
+  else if(page+delta>=0)enter(page+delta);
+}
+$('prev').addEventListener('click',()=>turn(-1));
+$('next').addEventListener('click',()=>turn(1));
+$('shut').addEventListener('click',()=>closeBook());
+reader.addEventListener('cancel',e=>{e.preventDefault();closeBook()});
+reader.addEventListener('click',e=>{
+  const r=reader.getBoundingClientRect();
+  if(e.target===reader && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closeBook();
+});
+$('start').addEventListener('click',()=>enter(0));
+$('guide').addEventListener('click',()=>showGuide(!guide));
+$('motion').addEventListener('click',()=>window.sea.motion(!window.sea.moving));
+document.addEventListener('waterchange',setMotion);
+$('lang').addEventListener('click',()=>{ru=!ru;language();updateAddress('lang',root.lang)});
+for(const b of all('[data-hour]'))b.addEventListener('click',()=>setCover(b.dataset.hour==='night',true));
+$('scale').addEventListener('click',()=>setCover(!night,true));
+for(const b of all('[data-pan]'))b.addEventListener('click',()=>{
+ const delta=+b.dataset.pan;
+ seek((scroller.scrollLeft+scroller.clientWidth*(.5+.7*delta))/painting.clientWidth,true);
+});
+scroller.addEventListener('scroll',()=>{pan();if(!document.activeElement?.matches('.spot:focus-visible'))clearTip()},{passive:true});
+new ResizeObserver(()=>{pan()}).observe(scroller);
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  if(reader.open) {
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();turn(e.key==='ArrowRight'?1:-1);
+    }
+    return;
+  }
+  if(e.repeat)return;
+  if(e.key==='Escape')showGuide(false);
+  if(e.key==='7')ring();
+});
+window.addEventListener('popstate',route);
+window.addEventListener('hashchange',route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(!timeChosen)setCover(e.matches)});
+language();
+setCover(night);route();
+image.addEventListener('load',()=>{
+  if(shown)return;
+  shown=true;
+  if(navigator.connection?.saveData)return;
+  const other=new Image();other.fetchPriority='low';other.src='art/'+(night?'day':'night')+'.webp';
+});
+})();

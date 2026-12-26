@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 55">
+<title>bel — the foundry mark</title>
+<defs>
+ <linearGradient id="brass"><stop stop-color="#b97335"/><stop offset=".42" stop-color="#ffc877"/><stop offset=".82" stop-color="#ae7437"/><stop offset="1" stop-color="#875329"/></linearGradient>
+ <g id="mark">
+  <path d="M18 34C21 26 24 8 29 5C34 2 34 11 22 24C36 11 44 24 31 33C24 38 20 29 25 27M31 32Q35 31 39 28C47 27 54 21 50 18C46 15 37 23 40 30C43 37 56 28 60 22C65 15 73 6 68 4C64 2 57 18 57 26Q57 39 73 26M6 29L13 27M78 26L89 27"/>
+  <path d="M33 47L36 39L40 47M34 45L39 45M45 42L50 46M45 46L50 42M59 39Q55 39 55 43Q55 47 59 47Q62 47 62 43Q62 39 59 39" stroke-width="1.65"/>
+ </g>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#mark" transform="translate(1.8 1.9)" stroke="#261307" stroke-width="5.2"/>
+ <use href="#mark" transform="translate(-.4 -1)" stroke="#301a07" stroke-width="5"/>
+ <use href="#mark" stroke="#845029" stroke-width="4.1"/>
+ <use href="#mark" transform="translate(-.9 -1.1)" stroke="url(#brass)" stroke-width="2.25"/>
+</g>
+</svg>
