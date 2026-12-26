@@ -1,5 +1,5 @@
 /* Newly drawn specular highlights, lanterns and a distant pair of signal lamps.
-   No frame samples, camera transforms, or filters on either illustration. */
+   No frame samples, camera transforms, or filters on any of the illustrations. */
 (() => {
   "use strict";
   const canvas = document.getElementById('sea');
@@ -9,14 +9,15 @@
   const colour = {
     day: { bell: [1656,191], tower: [1339,53], boat: [400,383] },
     night: { bell: [1635,335], tower: [1368,79], boat: [242,478] },
+    keeper: {bell:[1616,208], tower:[53,284], boat:[1479,354]},
   };
-  let night = document.documentElement.dataset.time === 'night';
+  let scene = document.documentElement.dataset.time;
   let moving = !prefersStill.matches, inView = true, frame = 0, ringing = -Infinity, last = -Infinity;
-  let ratio = 1, cue = 0, audio;
+  let ratio = 1, cue = 0, delay = 0, audio;
   // Reproducible wavelets. The harbour is sheltered near shore.
   let seed = 192;
   function uniform() { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
-  const shoals = { day: [], night: [] };
+  const shoals = { day: [], night: [], keeper: [] };
   function column(name, n, cx, radius, top, bottom, fade) {
     for (let i = 0; i < n; i++) {
       const y = uniform();
@@ -39,6 +40,12 @@
   column('day',46,1091,78,596,638,.92);
   const stars = Array.from({length:39},()=>[uniform()*1050,16+uniform()*188,.9+uniform(),uniform()*6.283]);
   const lamps = [[1068,755,83],[1142,491,43],[1188,494,32],[1400,616,26],[1045,435,21],[1226,251,24],[1423,290,35],[1389,464,26],[1568,196,18],[353,736,12]];
+  column('keeper',86,1479,35,409,548,.87);
+  column('keeper',53,950,28,525,571,.92);
+  column('keeper',44,993,16,526,567,.74);
+  column('keeper',46,1039,16,457,528,.85);
+  column('keeper',26,1177,13,443,477,.56);
+  const port=[[787,496,21],[850,482,48],[947,446,26],[1038,426,23],[991,436,17],[1088,394,15],[1178,417,17],[1479,354,25]];
   function bloom(x, y, radius, strength, warm = true) {
     if (strength < .004) return;
     const paint = ctx.createRadialGradient(x,y,0,x,y,radius);
@@ -55,9 +62,17 @@
     ctx.moveTo(x-size,y);ctx.lineTo(x-.12*size,y-.12*size);ctx.lineTo(x,y-size*.82);ctx.lineTo(x+.12*size,y-.12*size);
     ctx.lineTo(x+size,y);ctx.lineTo(x+.12*size,y+.12*size);ctx.lineTo(x,y+size*.82);ctx.lineTo(x-.12*size,y+.12*size);ctx.fill();
   }
+  function fresnel(strength) {
+    bloom(53,284,225,.64*strength);
+    bloom(177,258,155,.42*strength);
+    const beam=ctx.createLinearGradient(66,283,458,235);
+    beam.addColorStop(0,'#ffffda');beam.addColorStop(.55,'#ffd783c9');beam.addColorStop(1,'#ffd68300');
+    ctx.globalAlpha=.73*strength;ctx.fillStyle=beam;
+    ctx.beginPath();ctx.moveTo(64,254);ctx.lineTo(472,193);ctx.lineTo(468,275);ctx.lineTo(66,305);ctx.fill();
+  }
   function water(t) {
-    const band = night ? shoals.night : shoals.day;
-    ctx.fillStyle = night?'#ffd178':'#fffbea';
+    const band = shoals[scene];
+    ctx.fillStyle = scene!=='day'?'#ffd178':'#fffbea';
     for (const v of band) {
       const a = t*v.f+v.phase+v.y*.05;
       const s = Math.sin(a)*.5+.5, e = s*s*s*s*s;
@@ -70,7 +85,14 @@
       ctx.lineTo(x+l*.26,y+.86);ctx.closePath();ctx.fill();
       if(v.energy>.75 && e>.77 && v.phase<2) sparkle(x,y,l*.47,Math.min(1,(e-.77)*3.5));
     }
-    if (night) {
+    if(scene==='keeper'){
+      const turn=(.5+.5*Math.cos(t*.72))**4;
+      fresnel(.16+turn*.52);
+      for(const [x,y,r] of port)bloom(x,y,r,.21+.10*Math.sin(t*1.82+x)+.063*Math.sin(t*3.91+y));
+      sparkle(1211,747,6,.81*(.5+.5*Math.cos(t*.95))**18);
+      sparkle(269,153,5,.77*turn);
+      bloom(1108,740,37,.09*turn);
+    } else if (scene==='night') {
       for (const [x,y,size,phase] of stars) sparkle(x,y,size,.11+.45*(1+Math.sin(t*.88+phase))*.5);
       for (const [x,y,r] of lamps) bloom(x,y,r,.24+.06*Math.sin(t*2+r)+.048*Math.sin(t*3.75+x)+.02*Math.sin(t*7));
       bloom(712,601,30,.15+.1*Math.cos(t*1.6));
@@ -84,15 +106,15 @@
       sparkle(400,387,8,.63*Math.pow(.5+.5*Math.cos(t*.98),6));
       sparkle(1349,504,6,.78*Math.pow(.5+.5*Math.cos(t*1.24),10));
     }
-    const [bx,by] = (night?colour.night:colour.day).bell;
+    const [bx,by] = colour[scene].bell;
     const glint = .5+.5*Math.cos(t*1.1+3.9);
-    sparkle(bx-(night?39:25),by-(night?40:29),9,glint**8*.89);
-    if (night) bloom(bx-20,by,52,.055+.05*glint);
+    sparkle(bx-(scene==='night'?39:25),by-(scene==='night'?40:29),9,glint**8*.89);
+    if (scene!=='day') bloom(bx-20,by,52,.055+.05*glint);
   }
   // One short, one long from the lighthouse (A); three long flashes in reply (O).
   const A = [[.32,.56],[.84,1.56]], O = [[2.36,3.08],[3.42,4.14],[4.48,5.20]];
   function message(elapsed) {
-    const {bell,tower,boat} = night ? colour.night : colour.day;
+    const {bell,tower,boat} = colour[scene];
     if (!moving) {
       if (elapsed < 1.25) bloom(...bell,105,.55);
       return;
@@ -103,13 +125,14 @@
       for(let a=0;a<3;a++){
         const phase=(elapsed-a*.18)/1.34;
         if(phase<0||phase>1)continue;
-        const radius=(night?70:54)+Math.pow(phase,.62)*94;
+        const radius=(scene==='day'?54:70)+Math.pow(phase,.62)*94;
         ctx.globalAlpha=(1-phase)*.69;
         for(const side of [0,Math.PI]){
           ctx.beginPath();ctx.arc(bell[0],bell[1],radius,side-.46,side+.46);ctx.stroke();
         }
       }
     }
+    elapsed-=delay;
     for(const [target,isTower,pulses] of [[tower,true,A],[boat,false,O]]) {
       for(const [from,to] of pulses){
         if(elapsed<from||elapsed>to)continue;
@@ -117,7 +140,10 @@
         bloom(...target,isTower?127:106,wave*.94);
         bloom(...target,37,wave);
         sparkle(...target,57*wave,wave);
-        if(!isTower && night) bloom(240,558,44,wave*.52);
+        if(scene==='keeper'){
+          if(isTower)fresnel(wave*.96);
+          else bloom(1478,415,43,wave*.58);
+        }else if(!isTower && scene==='night') bloom(240,558,44,wave*.52);
       }
     }
   }
@@ -128,10 +154,10 @@
     if(ts-last>43) {
       ctx.clearRect(0,0,w,h);
       if(moving) water(ts/1000);
-      if(elapsed<5.4)message(elapsed);
+      if(elapsed<5.4+delay)message(elapsed);
       last=ts;
     }
-    if (moving || elapsed < 5.5) frame=requestAnimationFrame(draw);
+    if (moving || elapsed < 5.5+delay) frame=requestAnimationFrame(draw);
   }
   function queue() {last=-Infinity;if(!frame && inView && !document.hidden) frame=requestAnimationFrame(draw)}
   function resize(){
@@ -167,10 +193,10 @@
       mode.connect(env);env.connect(tone);mode.start(start);mode.stop(start+life+.01);
     }
   }
-  async function ring() {
+  async function ring(panDelay=0) {
     const now=performance.now();
     if(now-ringing<610)return;
-    ringing=now;queue();cue++;
+    delay=panDelay;ringing=now;queue();cue++;
     try {
       audio ||= new (window.AudioContext||window.webkitAudioContext)();
       if(audio.state!=='running')await audio.resume();
@@ -186,5 +212,5 @@
   }
   prefersStill.addEventListener('change',()=>motion(!prefersStill.matches));
   window.sea = { ring, get moving(){return moving}, motion,
-    shift(isNight){night=isNight;ringing=-Infinity;queue()} };
+    shift(time){scene=time;ringing=-Infinity;queue()} };
 })();

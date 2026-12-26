@@ -1,4 +1,4 @@
-/* The two covers share the proportions of a landscape folio. */
+/* The three paintings share the proportions of a landscape folio. */
 @font-face{font-family:Coast;src:url(type/cormorant-garamond-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Coast;src:url(type/cormorant-garamond-600-cyrillic.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0400-052F,U+2116}
 :root{
@@ -9,7 +9,7 @@
   background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;
   color-scheme:light;scroll-behavior:smooth;text-rendering:optimizeLegibility;
 }
-:root[data-time="night"]{
+:root:is([data-time=night],[data-time=keeper]){
   --paper:#0a1928;--ink:#f6ebd0;--dim:#b2bdc3;--red:#e47858;--rust:#f0b462;--gold:#f4c370;
   --line:#f1d8a636;--ink2:#ecd1a4;--ticket:#f6c675;--print:#122435;--sea:#132d43;--goldink:#f7c576;
   color-scheme:dark;
@@ -57,6 +57,12 @@ h1{font-size:clamp(31px,2.45vw,40px);line-height:1.04}
 #scale span:before{height:24px;width:2px;left:0;z-index:1;background:var(--rust);transition:left .54s var(--curve)}
 #scale span:after{width:7px;height:7px;top:7px;transform:translateX(-2.5px) rotate(45deg);background:var(--rust);transition:left .54s var(--curve)}
 [data-time=night] #scale span:before,[data-time=night] #scale span:after{left:calc(100% - 1px)}
+#scale .i{width:32px;height:32px;position:relative;z-index:2;padding:2px;color:var(--ink);stroke-width:1.7;background:var(--paper);transition:color .24s}
+#scale:hover .i,#scale:focus-visible .i,#scale[aria-pressed=true] .i{color:var(--rust)}
+[data-time=keeper] #scale span:before,[data-time=keeper] #scale span:after{left:calc(50% - 1px)}
+[data-time=keeper] #scale .i{border-radius:50%;box-shadow:0 0 0 1px var(--rust),0 0 12px -1px #efad453d}
+[data-time=keeper] .bell-script{left:89.28%;top:20.45%;width:3.43%;opacity:.93;transform:rotate(-1.5deg)}
+@media(min-width:636px) and (max-width:900px){#scale .i{width:27px;height:27px}}
 /* Nothing printed on a building is a UI label. Markers are opt-in. */
 .harbour{position:relative;isolation:isolate}
 #window{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:none;background:var(--sea);position:relative}
@@ -257,3 +263,46 @@ html:has(#reader[open]){overflow:hidden}
 }
 @media(max-width:359px){.title .brand{display:none}}
 @media(prefers-reduced-motion:reduce){ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
+/* A physical copy can go home with the reader. */
+#paper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(3rem,9vw,11rem);align-items:center;border-top:1px solid var(--line);padding:clamp(66px,7vw,115px) 0}
+#souvenir{font-size:clamp(42px,4.15vw,66px);line-height:.99;max-width:10em;text-wrap:balance;margin:.36em 0 .45em}
+#paper p:not(.eyebrow){font-size:16px;line-height:1.62;color:var(--dim);max-width:29em}
+.downloads{display:flex;flex-wrap:wrap;align-items:center;gap:4px 25px;margin-top:18px}
+.downloads .external{margin:0;padding:9px 0}
+.copies{position:relative;display:block;margin:3% auto 1%;width:min(100%,465px);aspect-ratio:1.43;isolation:isolate}
+.copies img{display:block;position:absolute;top:0;left:50%;width:auto;height:100%;aspect-ratio:210/297;box-shadow:0 0 0 1px #1224380c,0 3px 8px #09131a21,0 20px 32px -17px #081e2a64,0 49px 37px -36px #0a1a245e;transition:translate .45s var(--curve)}
+.copies .front-leaf{transform:translate(-50%,-7%) rotate(-3deg)}
+.copies .left-leaf{transform:translate(-87%,6%) rotate(-16deg) scale(.86)}
+.copies .right-leaf{transform:translate(-12%,2%) rotate(14deg) scale(.86)}
+.copies:hover .left-leaf,.copies:focus-visible .left-leaf{translate:-5% 0}
+.copies:hover .right-leaf,.copies:focus-visible .right-leaf{translate:5% 0}
+.copies:hover .front-leaf,.copies:focus-visible .front-leaf{translate:0 -1.5%}
+.die{width:clamp(60px,5.5vw,85px);height:auto;align-self:center;flex:none}
+.projects li:last-child{border-bottom:0;padding-bottom:0}
+.projects li:nth-child(2) .die{transform:rotate(-5deg)}
+#illustration{position:relative;width:100%;align-self:center}
+#tap{position:absolute;width:max(12%,47px);height:14%;transform:translate(-50%,-50%);border-radius:50%}
+#tap:after{content:"";position:absolute;left:50%;top:50%;width:95%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--rust);opacity:0}
+#tap:focus-visible{outline:2px dashed var(--rust)}
+.chiming #tap:after{animation:resonance 1.1s ease-out 2}
+@keyframes resonance{0%{opacity:.9;scale:.8;transform-origin:top left}100%{opacity:0;scale:1.8;transform-origin:top left}}
+.chiming #play{color:var(--rust)}
+#play{font-family:var(--serif);font-size:19px;gap:6px;padding:0 3px;margin-bottom:-9px}
+#play svg{width:21px}#play:hover{color:var(--rust)}
+.links{display:flex;align-items:flex-end;gap:0 19px;flex-wrap:wrap}
+#souvenir-link{margin-top:16px;font-size:13px;padding:.3em 0}
+.sounding #places span,.sounding .spot:before{opacity:0!important}
+#window{touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:1050px){.pocket-link{display:none}.downloads{column-gap:16px}.projects li{gap:17px}.die{width:61px}}
+@media(max-width:730px){
+ #paper{grid-template-columns:1fr;gap:50px;padding:62px 0 58px}
+ .copies{width:min(91%,370px)}#souvenir{font-size:clamp(42px,10vw,58px)}
+ .die{width:54px;align-self:flex-start;margin-top:3px}.projects li{gap:15px}.downloads .external{font-size:13px}
+ .copies:hover img{translate:none}
+}
+@media(max-width:420px){
+ .projects p{margin-left:-69px;margin-top:33px}.projects a{display:inline-block;margin-top:12px}
+ .downloads{column-gap:16px}
+}
+@media(max-width:370px){.projects a{font-size:29px}.downloads{column-gap:11px}.downloads .external{font-size:12px}}
+@media(max-width:335px){.downloads{column-gap:16px}.downloads .i{display:none}}

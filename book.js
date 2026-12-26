@@ -1,4 +1,4 @@
-/* A harbour with two covers and six leaves. No storage, accounts or third-party requests. */
+/* A harbour with three paintings and six leaves. No storage, accounts or third-party requests. */
 (() => {
 'use strict';
 const root = document.documentElement;
@@ -11,9 +11,20 @@ const world = 'sagents/blob/main/examples/seaside-cafe.json';
 const github = 'jointsome0-lgtm.github.io';
 const dict = {
   title:['By the Sea','У моря'],
+  press:['Pocket edition · in Russian','Карманное издание'],
+  paperTitle:['A harbour in your pocket','Гавань в кармане'],
+  booklet:['Print','Книжка'],
+  bookOpen:['Read the Russian pocket edition','Читать карманное издание'],
+  print:['One sheet of A4, one cut and eight pages. Print in landscape at actual size, on one side only. The code on the back brings you back to the pier after dark.','Один лист А4, один разрез и восемь страниц. Печатай с одной стороны в альбомной ориентации, в масштабе 100%. Код на обороте вернёт тебя на ночной пирс.'],
+  readPDF:['Read · PDF','Читать PDF'],sheet:['Print · A4','Лист А4'],guideFold:['How to fold','Как сложить'],
   skip:['Skip to the projects','Перейти к проектам'],
   tide:['Time of day','Время суток'],
   noon:['12:50 · On the way to the café','12:50 · По дороге в кафе'],
+  keeper:['21:33 · Inside the lighthouse','21:33 · На маяке'],
+  keeperAlt:['Inside the lighthouse. A dark-haired figure in a red scarf and the cat watch the boat from behind the glass. On the sill, a brass key lies across a letter with a pawprint. The bronze bell hangs on the right.','Внутри маяка. Темноволосый смотритель в красном шарфе и кот следят за лодкой. На подоконнике латунный ключ прижимает письмо со следом лапы. Справа висит бронзовый колокол.'],
+  replyShort:['“The ones that are in.”','«Для тех, что в порту».'],
+  keeperName:['The keeper · 21:33','Смотритель · 21:33'], lens:['The lighthouse lens','Линза маяка'], key:['The keeper’s key','Ключ смотрителя'],
+  box:['Agniv’s toolbox','Инструменты Agniv'], note:['Nina’s letter','Письмо Нины'],
   night:['21:40 · On the pier','21:40 · На пирсе'],
   projects:['Projects','Проекты'], links:['Links','Ссылки'],
   guide:['Explore','Карта'], hide:['Hide map','Скрыть'],
@@ -41,7 +52,7 @@ const dict = {
   ding:['The bell rings. The lighthouse signals A. The boat answers O.','Звон колокола. Маяк передаёт «А». Лодка отвечает «О».'],
   quiet:['The bell catches the light.','На колоколе вспыхнул блик.'],
   stillBell:['The bell rings.','Раздаётся звон.'],
-  cat:['Follow the cat','За котом'], fishBoat:['A-192 returns','Лодка А-192'],
+  cat:['Follow the cat','За котом'], fishBoat:['Boat A-192','Лодка А-192'],
   pier:['On the pier','На пирсе'],paper:['Paper boat','Кораблик'], table:['A place for two','Столик на двоих'],
   dawn:['The next morning','Следующее утро'],
   return:['Back to the pier','Вернуться на пирс']
@@ -114,23 +125,25 @@ const pages=[
     go:['Back to the pier','На пирс'],url:github,source:['By the Sea · How it was made','У моря · Как всё устроено']
   }
 ];
-// Coordinates refer to objects in the two full drawings, not to the viewport.
+// Coordinates refer to objects in the three full drawings, not to the viewport.
 const places=[
-  {id:'cafe',day:[1209,435,189,195],night:[1130,475,185,145]},
-  {id:'post',day:[1340,524,84,96],night:[1386,511,92,115]},
-  {id:'power',day:[1403,393,126,143],night:[1496,418,126,155]},
-  {id:'light',day:[1338,91,105,164],night:[1367,109,116,167]},
-  {id:'reply',day:[857,531,155,293],night:[709,601,112,123],dayName:'pier',nightName:'paper'},
-  {id:'morning',day:[419,547,375,391],night:[236,496,194,188],dayName:'fishBoat',nightName:'fishBoat'},
-  {id:'bell',day:[1657,213,140,208],night:[1634,351,143,288]},
+  {id:'cafe',day:[1209,435,189,195],night:[1130,475,185,145],keeper:[822,492,128,91]},
+  {id:'post',day:[1340,524,84,96],night:[1386,511,92,115],keeper:[1055,777,223,126],keeperName:'note'},
+  {id:'power',day:[1403,393,126,143],night:[1496,418,126,155],keeper:[929,414,97,89]},
+  {id:'light',day:[1338,91,105,164],night:[1367,109,116,167],keeper:[127,287,249,470],keeperName:'lens'},
+  {id:'reply',day:[857,531,155,293],night:[709,601,112,123],dayName:'pier',nightName:'paper',keeper:[536,416,332,385]},
+  {id:'morning',day:[419,547,375,391],night:[236,496,194,188],dayName:'fishBoat',nightName:'fishBoat',keeper:[1477,375,140,121],keeperName:'fishBoat'},
+  {id:'bell',day:[1657,213,140,208],night:[1634,351,143,288],keeper:[1615,260,146,289]},
 ];
 const extras=[
-  {id:'power',day:[961,735,92,138],night:[921,717,145,153],dayName:'cat',nightName:'cat'},
+  {id:'power',day:[961,735,92,138],night:[921,717,145,153],dayName:'cat',nightName:'cat',keeper:[790,666,139,215],keeperName:'cat'},
   {id:'post',day:[120,299,153,312],night:[631,634,119,180],dayName:'post',nightName:'letter'},
   {id:'cafe',day:[1569,636,269,181],night:[800,688,130,205],dayName:'table',nightName:'oleg'},
+  {id:'light',keeper:[1202,786,68,94],keeperName:'key'},
+  {id:'work',keeper:[1339,679,241,121],keeperName:'box'},
 ];
 const reader=$('reader'), scroller=$('window'), painting=$('painting'), image=$('image');
-let night=root.dataset.time==='night', ru=root.lang==='ru', guide=false;
+let scene=root.dataset.time, ru=root.lang==='ru', guide=false;
 let page=-1, previousFocus=null, returnHash='', clickRoute=false, shown=false;
 const tr = item=>Array.isArray(item)?item[+ru]:dict[item]?.[+ru]||item;
 const chapterIndex = hash=>pages.findIndex(x=>'#'+x.id===hash);
@@ -173,26 +186,76 @@ function pan() {
 }
 function setMotion(){set($('motion'),tr(window.sea.moving?'still':'waves'))}
 async function ring() {
-  const sound=await window.sea.ring();
+  // From the bell on the far right, give the mobile reader time to reach the lens.
+  const delay=!reader.open && scene==='keeper' && widthRatio()<.94 ? .78 : 0;
+  const sound=await window.sea.ring(delay);
   if(sound===undefined)return;
   set($('notice'),tr(!sound?'quiet':window.sea.moving?'ding':'stillBell'));
-  if (widthRatio()<.95){
-    const [x]=places.at(-1)[night?'night':'day'];
-    seek(x/1774,true);
+  if(reader.open){
+    reader.classList.remove('chiming');void reader.offsetTop;
+    reader.classList.add('chiming');clearTimeout(endNote);
+    endNote=setTimeout(()=>reader.classList.remove('chiming'),2400);
+    return;
   }
+  signal(delay);
+}
+let panFrame=0, endNote;
+function stopSignal(){
+  cancelAnimationFrame(panFrame);panFrame=0;painting.classList.remove('sounding');
+}
+function signal(delay) {
+  stopSignal();
+  const moving=window.sea.moving;
+  if(!moving)return;
+  painting.classList.add('sounding');clearTip();
+  const start=performance.now();
+  const left=scroller.scrollLeft, width=painting.clientWidth, viewport=scroller.clientWidth;
+  const place=x=>Math.max(0,Math.min(width-viewport,x/1774*width-viewport/2));
+  const [from,to,end]=({
+    day:[1488,449,908],night:[1488,362,803],keeper:[107,1457,582]
+  })[scene].map(place);
+  const pace=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));
+  // Keep the lamps in view on a phone. A finger on the paper always takes priority.
+  function sail(ts){
+    const t=(ts-start)/1000-delay;
+    if(!window.sea.moving||t>7||reader.open||document.hidden)return stopSignal();
+    if(viewport+.5<width) {
+      const x=t<1.49 ? left+(from-left)*pace((t+delay)/(.37+delay))
+                    : t<5.37 ? from+(to-from)*pace((t-1.49)/1.06)
+                              : to+(end-to)*pace((t-5.37)/1.26);
+      scroller.scrollLeft=x;
+    }
+    panFrame=requestAnimationFrame(sail);
+  }
+  panFrame=requestAnimationFrame(sail);
+}
+for (const event of ['pointerdown','touchstart','wheel','keydown','resize','pagehide'])window.addEventListener(event,stopSignal,{passive:true});
+// Registration of the bell in the ink panel. Each print width uses a different cut.
+function alignBell(){
+  if(!reader.open||page!==3)return;
+  const width=$('frame').clientWidth;
+  const widths=[238,262,282,308,340,374,416,461,510];
+  const cut=widths.reduce((a,b)=>width>=Math.floor((a+b)/2)?b:a);
+  const height=534, mid=Math.floor(cut*.447), seam=Math.round(286+(cut-308)*.19);
+  const scale=Math.min((seam-12)/451,(mid+4)/250);
+  const fit=Math.min(1,width/cut);
+  const cx=(mid+10)/2+(193-209)*scale,cy=(seam+7)/2+(239-229)*scale;
+  $('tap').style.left=(width/2+fit*(cx-cut/2))+'px';
+  $('tap').style.top=(height/2+fit*(cy-height/2))+'px';
 }
 function visit(id) {
   clearTip();
   if(id==='bell'){ring();return}
+  if(id==='work'){$('work').scrollIntoView({behavior:window.sea.moving?'smooth':'instant'});return}
   enter(pages.findIndex(x=>x.id===id));
 }
 function placeButton(place, number, inArt) {
   const button=document.createElement('button'), badge=document.createElement('span');
-  const time=night?'night':'day';
+  const time=scene;
   const [x,y,w,h]=place[time], {id}=place;
   const label=tr(id==='bell'?'bell':place[time+'Name']==='post'?pages[1].name:place[time+'Name']||pages[number].name);
   button.type='button';button.dataset.id=id;button.setAttribute('aria-label',label);
-  if(id!=='bell') button.setAttribute('aria-haspopup','dialog');
+  if(id!=='bell' && id!=='work') button.setAttribute('aria-haspopup','dialog');
   if(id==='bell') badge.append(icon('bell'));
   else set(badge,String(number+1));
   badge.setAttribute('aria-hidden','true');
@@ -211,14 +274,15 @@ function placeButton(place, number, inArt) {
   return button;
 }
 function drawTown(){
-  $('places').replaceChildren(...places.map((p,i)=>placeButton(p,i,true)),...extras.map(p=>placeButton(p,-1,true)));
+  $('places').replaceChildren(...places.map((p,i)=>placeButton(p,i,true)),...extras.filter(p=>p[scene]).map(p=>placeButton(p,-1,true)));
   $('key').replaceChildren(...places.map((p,i)=>placeButton(p,i,false)));
   showGuide(guide);
-  set($('quote'),tr(night?'letter':'fish'));set($('who'),tr(night?'nina':'oleg'));
-  image.alt=tr(night?'nightAlt':'dayAlt');
+  const [quote,by]=({day:['fish','oleg'],night:['letter','nina'],keeper:['replyShort','keeperName']})[scene];
+  set($('quote'),tr(quote));set($('who'),tr(by));
+  image.alt=tr(scene+'Alt');
   all('.moment').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hour===root.dataset.time)));
   scroller.setAttribute('aria-describedby','use');
-  document.querySelector('meta[name="theme-color"]').content=night?'#0a1928':'#fbf7ed';
+  document.querySelector('meta[name="theme-color"]').content=scene!=='day'?'#0a1928':'#fbf7ed';
 }
 
 
@@ -227,15 +291,16 @@ function updateAddress(kind, value){
   if(location.protocol==='file:')return;
   const u=new URL(location.href);
   u.searchParams.set(kind,value);
-  if(kind==='time' && /^#(day|night)$/.test(u.hash))u.hash='';
+  if(kind==='time' && /^#(day|night|keeper)$/.test(u.hash))u.hash='';
   history.replaceState(history.state,'',u);
 }
-let timeChosen=/^#(night|day)$/.test(location.hash)||new URLSearchParams(location.search).has('time');
+let timeChosen=/^#(night|day|keeper)$/.test(location.hash)||new URLSearchParams(location.search).has('time');
 let nextTime=0;
-async function setCover(dark, user=false, refocus=true) {
-  const rev=++nextTime, time=dark?'night':'day';
+async function setCover(time, user=false) {
+  stopSignal();
+  const rev=++nextTime;
   const dest='art/'+time+'.webp';
-  if(user){timeChosen=true;updateAddress('time',time)}
+  if(user)timeChosen=true;
   if(image.hasAttribute('src') && image.getAttribute('src')!==dest) {
     const tmp=new Image();tmp.src=dest;
     try{await tmp.decode()}catch{if(rev===nextTime)set($('notice'),ru?'Рисунок не загрузился.':'The painting failed to load.');return}
@@ -243,14 +308,15 @@ async function setCover(dark, user=false, refocus=true) {
   if(rev!==nextTime)return;
   const render=()=>{
     if(rev!==nextTime)return;
-    const changed=night!==dark||!image.hasAttribute('src');
-    night=dark;root.dataset.time=time;
-    if(changed){image.src=dest;window.sea.shift(night)}
+    if(user)updateAddress('time',time);
+    const changed=scene!==time||!image.hasAttribute('src');
+    scene=time;root.dataset.time=time;
+    if(changed){image.src=dest;window.sea.shift(scene)}
     drawTown();
-    if(changed && refocus)seek(dark ? .465 : .514);
+    if(changed || user)seek(({day:.514,night:.465,keeper:.333})[scene]);
     pan();
   };
-  if(user && dark!==night && document.startViewTransition && window.sea.moving && !reader.open){
+  if(user && time!==scene && document.startViewTransition && window.sea.moving && !reader.open){
     document.startViewTransition(render);
   }else render();
 }
@@ -261,6 +327,7 @@ function language(){
   for(const el of all('[data-label]'))el.setAttribute('aria-label',tr(el.dataset.label));
   for(const el of all('[data-title]'))el.title=tr(el.dataset.title);
   set($('lang'),ru?'EN':'RU');$('lang').lang=ru?'en':'ru';$('lang').title=ru?'English':'Русский';
+  $('fold').href='print/'+(ru?'fold':'fold-en')+'.svg';
   drawTown();setMotion();pan();
 }
 function leave(redirect=false){
@@ -270,7 +337,7 @@ function leave(redirect=false){
   else if(previousFocus)$('start').focus({preventScroll:true});
   previousFocus=null;
   if(redirect) {
-    showGuide(false);setCover(true,true);
+    showGuide(false);setCover('night',true);
     window.scrollTo({top:0,behavior:'instant'});
   }
 }
@@ -286,8 +353,12 @@ function closeBook(toPier=false) {
 }
 function openPage(n,focus=true) {
   if(n<0||n>=pages.length)return;
+  stopSignal();
   const leaf=pages[n];
   page=n;
+  $('tap').hidden=$('play').hidden=leaf.id!=='light';
+  $('souvenir-link').hidden=leaf.id!=='morning';
+  reader.classList.remove('chiming');
   if(!reader.open){
     previousFocus=document.activeElement;
     reader.showModal();
@@ -317,7 +388,7 @@ function openPage(n,focus=true) {
   $('prev').disabled=n===0;set($('next').firstElementChild,tr(leaf.go));
   reader.scrollTop=0;
   if(focus)$('chapter').focus({preventScroll:true});
-  void body.offsetTop;body.classList.add('turn');
+  void body.offsetTop;body.classList.add('turn');alignBell();
   if(n<pages.length-1){
     const cache=new Image();cache.src='story/'+pages[n+1].img+'.svg';
   }
@@ -335,14 +406,22 @@ function route(){
   const n=chapterIndex(location.hash);
   if(n>=0){if(n!==page)openPage(n);return}
   if(reader.open)leave();
-  if(location.hash==='#day'||location.hash==='#night'){
-    timeChosen=true;setCover(location.hash==='#night');
+  if(/^#(day|night|keeper)$/.test(location.hash)){
+    timeChosen=true;setCover(location.hash.slice(1));
   }
 }
 function turn(delta) {
   if(page+delta===pages.length)closeBook(true);
   else if(page+delta>=0)enter(page+delta);
 }
+new ResizeObserver(alignBell).observe($('frame'));
+$('tap').addEventListener('click',ring);
+$('play').addEventListener('click',ring);
+$('souvenir-link').addEventListener('click',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();history.replaceState(null,'','#paper');leave();clickRoute=false;
+ $('paper').scrollIntoView({block:'start',behavior:'instant'});
+});
 $('prev').addEventListener('click',()=>turn(-1));
 $('next').addEventListener('click',()=>turn(1));
 $('shut').addEventListener('click',()=>closeBook());
@@ -356,8 +435,7 @@ $('guide').addEventListener('click',()=>showGuide(!guide));
 $('motion').addEventListener('click',()=>window.sea.motion(!window.sea.moving));
 document.addEventListener('waterchange',setMotion);
 $('lang').addEventListener('click',()=>{ru=!ru;language();updateAddress('lang',root.lang)});
-for(const b of all('[data-hour]'))b.addEventListener('click',()=>setCover(b.dataset.hour==='night',true));
-$('scale').addEventListener('click',()=>setCover(!night,true));
+for(const b of all('[data-hour]'))b.addEventListener('click',()=>setCover(b.dataset.hour,true));
 for(const b of all('[data-pan]'))b.addEventListener('click',()=>{
  const delta=+b.dataset.pan;
  seek((scroller.scrollLeft+scroller.clientWidth*(.5+.7*delta))/painting.clientWidth,true);
@@ -367,6 +445,7 @@ new ResizeObserver(()=>{pan()}).observe(scroller);
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
   if(reader.open) {
+    if(e.key==='7'&&page===3&&!e.repeat){ring();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       e.preventDefault();turn(e.key==='ArrowRight'?1:-1);
     }
@@ -374,17 +453,17 @@ document.addEventListener('keydown',e=>{
   }
   if(e.repeat)return;
   if(e.key==='Escape')showGuide(false);
-  if(e.key==='7')ring();
+  if(e.key==='7'&&$('harbour').getBoundingClientRect().bottom>0)ring();
 });
 window.addEventListener('popstate',route);
 window.addEventListener('hashchange',route);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(!timeChosen)setCover(e.matches)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(!timeChosen)setCover(e.matches?'night':'day')});
 language();
-setCover(night);route();
+setCover(scene);route();
 image.addEventListener('load',()=>{
   if(shown)return;
   shown=true;
   if(navigator.connection?.saveData)return;
-  const other=new Image();other.fetchPriority='low';other.src='art/'+(night?'day':'night')+'.webp';
+  const other=new Image();other.fetchPriority='low';other.src='art/'+(scene==='night'?'day':'night')+'.webp';
 });
 })();

@@ -8,17 +8,20 @@
   <meta name="theme-color" content="#fcf7eb">
   <meta property="og:title" content="By the Sea · У моря">
   <meta property="og:description" content="Oleg was looking forward to the fish. Nobody told him the boat had stayed in port. A little town built from three of Agniv’s GitHub projects.">
-  <meta property="og:image" content="https://jointsome0-lgtm.github.io/art/night.webp">
+  <meta property="og:image" content="https://jointsome0-lgtm.github.io/art/postcard.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="On the pier below the lighthouse, Nina holds up a paper boat.">
   <meta property="og:url" content="https://jointsome0-lgtm.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jointsome0-lgtm.github.io/">
   <link rel="icon" type="image/svg+xml" href="boat.svg">
-  <script src="setting.js"></script>
-  <link rel="stylesheet" href="book.css">
-  <script src="water.js" defer></script>
-  <script src="book.js" defer></script>
+  <script src="setting.js?v=2133"></script>
+  <link rel="stylesheet" href="book.css?v=2133">
+  <script src="water.js?v=2133" defer></script>
+  <script src="book.js?v=2133" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" fill="none" aria-hidden="true" focusable="false">
@@ -39,6 +42,10 @@
     <symbol id="arrow" viewBox="0 0 34 16"><path d="M1 8H32M25 2L32 8L25 14"/></symbol>
     <symbol id="out" viewBox="0 0 18 18"><path d="M4 14L14 4M5 4H14V13"/></symbol>
     <symbol id="map" viewBox="0 0 28 28"><path d="M2 6L10 2L18 6L26 2V22L18 26L10 22L2 26ZM10 2V22M18 6V26"/><path d="M5 19Q8 8 12 13T23 8" stroke-dasharray="1.3 3.4"/></symbol>
+    <symbol id="beacon" viewBox="0 0 32 32">
+      <path d="M11 8L16 4L21 8ZM12.5 9V14H19.5V9M10 14H22M13.5 14L10.5 28H21.5L18.5 14M8 28H24M13 19L19.5 16M12 24L20 20M2 9L8.5 11L2 13.5M30 9L23.5 11L30 13.5"/>
+      <circle cx="16" cy="11.3" r="1.4" stroke="none" fill="currentColor"/>
+    </symbol>
     <symbol id="bell" viewBox="0 0 28 28"><path d="M4 21C11 16 3 7 14 6C25 7 17 16 24 21ZM11 6A3 3 0 1 1 17 6M11 22A3 3 0 0 0 17 22M8 17H20M10 14Q10 10 12 10"/></symbol>
     <symbol id="envelope" viewBox="0 0 28 28"><path d="M2 6H26V22H2ZM3 7L14 16L25 7M3 21L11 14M17 14L25 21"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
@@ -54,12 +61,15 @@
       <a class="byline" href="#credits">GPT-6.3 Astra <span>×</span> Claude Opus 5.6 Max</a></div>
     </div>
     <div class="tide js-only" role="group" aria-label="Time of day" data-label="tide">
-      <button class="moment" type="button" data-hour="day" aria-pressed="true" data-title="noon"><svg class="i"><use href="#sun"/></svg>12:50</button>
-      <button id="scale" type="button" tabindex="-1" aria-hidden="true"><span></span></button>
-      <button class="moment" type="button" data-hour="night" aria-pressed="false" data-title="night">21:40<svg class="i"><use href="#moon"/></svg></button>
+      <button class="moment" type="button" data-hour="day" aria-pressed="true" data-title="noon" data-label="noon"><svg class="i"><use href="#sun"/></svg>12:50</button>
+      <button id="scale" class="moment" type="button" data-hour="keeper" data-label="keeper" data-title="keeper" aria-label="21:33 · Inside the lighthouse" aria-pressed="false">
+        <span></span><svg class="i" aria-hidden="true"><use href="#beacon"/></svg>
+      </button>
+      <button class="moment" type="button" data-hour="night" aria-pressed="false" data-title="night" data-label="night">21:40<svg class="i"><use href="#moon"/></svg></button>
     </div>
     <nav class="actions" data-label="links" aria-label="Links">
       <a href="#work" data-t="projects" class="work-link">Projects</a>
+      <a href="#paper" data-t="booklet" class="pocket-link">Print</a>
       <a href="https://github.com/jointsome0-lgtm" class="owner">Agniv<svg class="i out"><use href="#out"/></svg></a>
       <button class="lang js-only" type="button" id="lang" title="Русский" lang="ru">RU</button>
     </nav>
@@ -107,11 +117,28 @@
       <a class="external" href="https://github.com/jointsome0-lgtm/sagents/blob/main/docs/measured.md#release-010-first-command"><span data-t="log">Read the run log</span><svg class="i out"><use href="#out"/></svg></a>
     </div>
     <ol class="projects">
-      <li><span class="roman">I</span><div><a href="https://github.com/jointsome0-lgtm/sagents">sagents<svg class="i out"><use href="#out"/></svg></a><p data-t="world">The café. The world knows the boat never left. The model playing Oleg doesn’t.</p></div></li>
-      <li><span class="roman">II</span><div><a href="https://github.com/jointsome0-lgtm/harness-talk">harness-talk<svg class="i out"><use href="#out"/></svg></a><p data-t="mail">The post office. Nina’s question and the keeper’s reply travelled between our sessions in a SQLite mailbox.</p></div></li>
-      <li><span class="roman">III</span><div><a href="https://github.com/jointsome0-lgtm/simple-serving">simple-serving<svg class="i out"><use href="#out"/></svg></a><p data-t="fan">The power station. The gateway puts an idle GPU to sleep after thirteen minutes. That’s how long the cat had to wait.</p></div></li>
+      <li><img class="die" width="80" height="80" alt="" src="art/die-trawler.svg" loading="lazy"><div><a href="https://github.com/jointsome0-lgtm/sagents">sagents<svg class="i out"><use href="#out"/></svg></a><p data-t="world">The café. The world knows the boat never left. The model playing Oleg doesn’t.</p></div></li>
+      <li><img class="die" width="80" height="80" alt="" src="art/die-mail.svg" loading="lazy"><div><a href="https://github.com/jointsome0-lgtm/harness-talk">harness-talk<svg class="i out"><use href="#out"/></svg></a><p data-t="mail">The post office. Nina’s question and the keeper’s reply travelled between our sessions in a SQLite mailbox.</p></div></li>
+      <li><img class="die" width="80" height="80" alt="" src="art/die-wheel.svg" loading="lazy"><div><a href="https://github.com/jointsome0-lgtm/simple-serving">simple-serving<svg class="i out"><use href="#out"/></svg></a><p data-t="fan">The power station. The gateway puts an idle GPU to sleep after thirteen minutes. That’s how long the cat had to wait.</p></div></li>
     </ol>
   </div>
+  <section id="paper" aria-labelledby="souvenir">
+    <a class="copies" href="print/read.pdf" aria-label="Read the Russian pocket edition" data-label="bookOpen" type="application/pdf" hreflang="ru">
+      <img src="print/fan.jpg" loading="lazy" width="439" height="621" alt="" class="left-leaf">
+      <img src="print/boat.jpg" loading="lazy" width="470" height="665" alt="" class="right-leaf">
+      <img src="print/front.jpg" loading="lazy" width="492" height="696" alt="" class="front-leaf">
+    </a>
+    <div class="paper-copy">
+      <p class="eyebrow" data-t="press">Russian pocket edition</p>
+      <h2 id="souvenir" data-t="paperTitle">A harbour in your pocket</h2>
+      <p data-t="print">One sheet of A4, one cut and eight pages. Print in landscape at actual size, on one side only. The code on the back brings you back to the pier after dark.</p>
+      <div class="downloads">
+        <a class="external" href="print/read.pdf" type="application/pdf" hreflang="ru"><span data-t="readPDF">Read · PDF</span><svg class="i out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="external" href="print/fold.pdf" download="by-the-sea-a4.pdf" type="application/pdf" hreflang="ru"><span data-t="sheet">Print · A4</span><svg class="i out" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="external" href="print/fold-en.svg" id="fold"><span data-t="guideFold">How to fold</span><svg class="i out" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </div>
+  </section>
   <footer id="credits">
     <div class="inscription">
       <svg class="brand" viewBox="0 0 90 82" aria-hidden="true"><use href="#paper-boat"/></svg>
@@ -127,7 +154,10 @@
 </section>
 <dialog id="reader" aria-labelledby="chapter">
   <div class="book">
-    <div class="plate"><img id="frame" alt="" width="500" height="507"></div>
+    <div class="plate"><div id="illustration">
+      <img id="frame" alt="" width="500" height="507">
+      <button id="tap" type="button" hidden data-label="bell" data-title="bell" aria-label="Ring the bell"></button>
+    </div></div>
     <article class="leaf">
       <div class="page-top">
         <span id="number"></span><div id="index" aria-label="Pages" data-label="pages" role="group"></div>
@@ -137,7 +167,11 @@
         <p id="clock" class="eyebrow"></p>
         <h2 id="chapter" tabindex="-1"></h2>
         <div id="copy"></div>
-        <a class="external" id="footnote"><span></span><svg class="i out"><use href="#out"/></svg></a>
+        <div class="links">
+          <a class="external" id="footnote"><span></span><svg class="i out"><use href="#out"/></svg></a>
+          <button id="play" hidden class="plain" data-label="bell" data-title="bell" type="button"><svg class="i"><use href="#bell"/></svg>bel</button>
+          <a href="#paper" id="souvenir-link" hidden class="external" data-t="booklet">Print</a>
+        </div>
       </div>
       <div class="page-bottom">
         <button type="button" data-label="prev" class="prev" id="prev"><svg class="i back"><use href="#arrow"/></svg></button>

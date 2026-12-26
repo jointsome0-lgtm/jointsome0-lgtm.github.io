@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="988" viewBox="0 0 760 988" role="img" aria-labelledby="title desc">
+<title id="title">By the Sea · folded from a single A4 sheet</title>
+<desc id="desc">One sheet. Fold it in eight, slit the middle two panels along the long crease and close the diamond.</desc>
+<style>
+ text{font-family:"Noto Sans",Arial,sans-serif;fill:#141518}
+ .title{font-size:34px;font-weight:800;letter-spacing:-.7px}
+ .h{font-size:23px;font-weight:700;letter-spacing:-.6px}
+ .num{font-size:18px;font-weight:800;fill:#c43929;font-family:monospace}
+ .copy{font-size:18.5px;fill:#292b30}
+ .panel{fill:#fff;stroke:#151619;stroke-width:2;stroke-linejoin:round}
+ .edge{fill:none;stroke:#151619;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .crease{fill:none;stroke:#70747a;stroke-width:1.5;stroke-dasharray:5 5}
+ .cut{fill:none;stroke:#ce3624;stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}
+ .p{font-size:18px;fill:#171719;font-weight:bold;text-anchor:middle}
+ .red{fill:#ce3624}
+</style>
+<defs>
+  <pattern id="ink" patternUnits="userSpaceOnUse" width="5" height="5">
+    <rect width="5" height="5" fill="#fff"/><circle cx="1" cy="1" r=".84" fill="#4a4b4e"/><circle cx="3.5" cy="3.5" r=".84" fill="#4a4b4e"/>
+  </pattern>
+  <g id="grid">
+    <rect x="0" y="0" width="244" height="172.5" class="panel"/>
+    <path d="M61 0V172.5M122 0V172.5M183 0V172.5M0 86.25H244" class="crease"/>
+  </g>
+  <g id="arrow" class="cut"><path d="M-25 0H8M-3-8L8 0-3 8"/></g>
+  <g id="cat" fill="#111">
+    <path d="M-10 0L-12-16-4-10C-1-11 2-11 5-10L12-15 10 0Q10 9 1 9T-10 0"/>
+    <circle fill="white" cx="-4.7" cy="-1.2" r="3.8"/><circle cx="-4.7" cy="-1.2" r="2"/>
+    <circle fill="white" cx="4.7" cy="-1.2" r="3.8"/><circle cx="4.7" cy="-1.2" r="2"/>
+  </g>
+  <g id="thin"><path d="M45 0H715" stroke="#c7c9cc" stroke-width="1"/></g>
+</defs>
+<rect width="760" height="988" fill="#fff"/>
+<rect x="44" y="34" width="90" height="43" rx="2" class="red"/>
+<text x="89" y="64" style="font:bold 24px monospace;fill:white;text-anchor:middle">12:50</text>
+<text x="151" y="68" class="title">By the Sea</text>
+<text x="715" y="61" class="copy" style="text-anchor:end">One A4 sheet   /   One cut   /   8 pages</text>
+<path d="M45 102H715" stroke="#141518" stroke-width="3"/>
+<g transform="translate(64 128)">
+ <use href="#grid"/>
+ <rect x="184" y="87.5" height="84" width="59" fill="#fff0ed"/>
+ <g class="p" transform="translate(244 86.25) rotate(180)">
+   <text x="30.5" y="49">2</text><text x="91.5" y="49">3</text><text x="152.5" y="49">4</text><text x="213.5" y="49">5</text>
+ </g>
+ <g class="p">
+   <text x="30.5" y="136">6</text><text x="91.5" y="136">7</text><text x="152.5" y="136">8</text>
+   <text x="213.5" y="126" class="red">1</text>
+ </g>
+ <use href="#cat" transform="translate(213.5 151) scale(.74)"/>
+</g>
+<text x="360" y="157" class="num">01</text><text class="h" x="400" y="157">Crease the sheet</text>
+<text x="360" y="196" class="copy">
+ <tspan x="360">Single-sided, landscape A4 at 100%.</tspan>
+ <tspan x="360" dy="27">Fold into four columns and two rows.</tspan>
+ <tspan x="360" dy="27">Open it out with page 1 in the</tspan>
+ <tspan x="360" dy="27">bottom right corner.</tspan>
+</text>
+<use href="#thin" y="325"/>
+<g transform="translate(64 350)">
+ <use href="#grid"/>
+ <path d="M61 78V94 M183 78V94 M61 86.25H183" class="cut"/>
+ <g transform="translate(34 86.25)" class="edge">
+   <circle cx="-4.5" cy="-6.2" r="5.1"/><circle cx="-4.5" cy="6.2" r="5.1"/>
+   <path d="M0-3L20 4M0 3L20-4"/><circle cx="8" cy="0" r="1.2" fill="#111"/>
+ </g>
+ <rect x="88" y="116" width="68" height="20" fill="white"/>
+ <text x="122" y="131" class="p red" style="font-size:14px">148.5 mm</text>
+</g>
+<text x="360" y="384" class="num">02</text><text class="h" x="400" y="384">Make a single cut</text>
+<text x="360" y="421" class="copy">
+ <tspan x="360">Cut along the horizontal crease,</tspan>
+ <tspan x="360" dy="27">only between the two red notches.</tspan>
+ <tspan x="360" dy="27">Leave both outer columns intact.</tspan>
+</text>
+<use href="#thin" y="548"/>
+<g transform="translate(187 620)">
+ <path d="M-45 0V77L0 43L45 77V0L0-34Z" fill="url(#ink)" stroke="#151619" stroke-width="2"/>
+ <path d="M-106 0V77H-45L0 111L45 77H106V0H45L0 34L-45 0Z" class="panel"/>
+ <path d="M-45 0V77M0 34V111M45 0V77" class="edge"/>
+ <path d="M-45 0L0-34 45 0 0 34Z" class="cut"/>
+ <use href="#arrow" transform="translate(-121 38)"/>
+ <use href="#arrow" transform="translate(121 38) rotate(180)"/>
+ <g class="p">
+  <text x="-75.5" y="45">6</text><text transform="matrix(1 .7 0 1 -22 62)">7</text>
+  <text transform="matrix(1 -.7 0 1 22 62)">8</text><text x="75.5" y="45" class="red">1</text>
+ </g>
+</g>
+<text x="360" y="602" class="num">03</text><text class="h" x="400" y="602">Open the diamond</text>
+<text x="360" y="642" class="copy">
+ <tspan x="360">Fold it lengthwise, print side out.</tspan>
+ <tspan x="360" dy="27">Push the two ends together. The slit</tspan>
+ <tspan x="360" dy="27">will open into a diamond.</tspan>
+</text>
+<use href="#thin" y="761"/>
+<g transform="translate(117 862)">
+ <path d="M-60 0H60M0-59V59" stroke="#131315" stroke-width="6"/>
+ <path d="M-57-4H-4V-58M58-4H4V-58 M-58 4H-4V58" stroke="#73777d" stroke-width="1.2" fill="none"/>
+ <path d="M59 4H4V57" class="cut"/>
+ <path d="M27-44Q53-29 43-11M37-21L43-11 53-17" class="cut"/>
+</g>
+<g transform="translate(221 814) skewY(-7)">
+ <path d="M0 5L11 0H83V104L74 110Z" fill="url(#ink)" stroke="#151619" stroke-width="1.8"/>
+ <path d="M0 5H74V110H0Z" class="panel"/>
+ <text x="6.3" y="25" style="font:bold 8px sans-serif">У МОРЯ</text>
+ <rect x="7" y="31" width="60" height="71" fill="url(#ink)" stroke="#141518" stroke-width="1.5"/>
+ <rect x="6.5" y="30.6" width="32" height="13" class="red"/>
+ <text x="10" y="40" style="font:bold 8px monospace;fill:white">12:50</text>
+ <use href="#cat" transform="translate(37.5 79) scale(1.65)"/>
+</g>
+<text x="360" y="818" class="num">04</text><text class="h" x="400" y="818">Close the book</text>
+<text x="360" y="859" class="copy">
+ <tspan x="360">Close the diamond into a cross.</tspan>
+ <tspan x="360" dy="27">Wrap the pages round the spine,</tspan>
+ <tspan x="360" dy="27">leaving the QR code on the back.</tspan>
+</text>
+</svg>
