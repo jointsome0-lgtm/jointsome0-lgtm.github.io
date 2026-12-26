@@ -40,13 +40,13 @@ Use the envelope button or press Enter on the café view. Turn a card with the a
 - **1–4** · pier, boat, café, lighthouse. **Arrows** · move. Hold **Shift** for finer steps. **R** or double-click · reset.
 - **7** · ring the bell. Listen for the echo over the water. **F** · full screen. **P** · save a clean frame.
 - With the picture focused, **Space** toggles motion and **Enter** lines up the light on the pier, opens a card on the quay or rings the bell elsewhere. Reduced motion and software renderers start still. Audio starts only on request.
-- No WebGL 2? The first spread remains readable. [Noon](day.webp) · [Sunset](dusk.webp) · [Night](night.webp).
+- Without WebGL 2 the [print edition](https://jointsome0-lgtm.github.io/port/?print=1&time=night) opens automatically. Four places, three hours, and all the postcards. Try the star on the pier. Each frame is a photograph of this same scene, through a lens chosen for your screen. No 3D model needs to download.
 
 ## The harbour workshop
 
 Opus built the harbour, people and paper props for the ink edition. Astra adapted the models for the web, dressed the boat and the keeper, and built the light, water, sound and camera. The town, both boats, the cat, the keeper and his bronze **bel** are meshes. The sky, the mountains and the rippling reflection are shaders. No ImageGen pictures, video backdrops or external services are used here. The [painted story](https://jointsome0-lgtm.github.io/) is a separate edition.
 
-[Model reader](app/geometry.js) · [Scene and reflection pass](app/world.js) · [Materials](app/studio.js) · [Sky and water](app/sky.js) · [Lamps](app/light.js) · [Bell](app/sound.js) · [Controls](app/index.js) · [Text](app/labels.js) · [Picking, letters and the cat](app/letters.js) · [Ink and postmarks](app/press.js)
+[Model reader](app/geometry.js) · [Scene and reflection pass](app/world.js) · [Materials](app/studio.js) · [Sky and water](app/sky.js) · [Lamps](app/light.js) · [Bell](app/sound.js) · [Controls](app/index.js) · [Text](app/labels.js) · [Picking, letters and the cat](app/letters.js) · [Ink and postmarks](app/press.js) · [The print edition](app/album.js)
 
 Open `index.html` directly. The model is a local gzip-compressed, quantised mesh pack in `model.js`. The script loads it without a web server. To rebuild the browser bundle from this directory, use Node with `three@0.180.0` and `esbuild@0.25.10` installed locally:
 

@@ -6,6 +6,7 @@ import {bronze,signals} from './sound.js';
 import {Vector3} from 'three';
 import {houses,doors,moments,postcardView} from './letters.js';
 import {stamp,keepsake} from './press.js';
+import {showPlate,startAt,develop} from './album.js';
 
 const $=id=>document.getElementById(id),root=document.documentElement,canvas=$('stage'),rack=$('window');
 const dark=matchMedia('(prefers-color-scheme: dark)'),still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,6 +25,7 @@ let drag={x:validNumber('x',0,-1,1),y:validNumber('y',0,-.86,1),zoom:validNumber
 let holding=params.get('align')==='1'&&id===0,lit=holding?1:0;
 let running=params.has('still')?params.get('still')==='0':!still.matches;
 let last=0,cam=null,time=1.1,ring=-9000,priorChip=-1,raf=0,publishTimer=0;
+let paper=false;
 let active=false,phone=false,busy=0,quietTimer=0,dist0=null,swipe=null,saveBusy=false;
 let engine,width=0,height=0,aspect=1,loadTimer=0,scale=1,motionScale=1,software=false;
 let flyer=null,tracking=null,lightCue=null,dirty=true,pausedByContext=false,sceneText='';
@@ -58,6 +60,7 @@ function putAddress(){
     const u=new URL(location.href),a=u.searchParams;
     u.hash='';u.search='';
     a.set('lang',root.lang);
+    if(params.get('print')==='1')a.set('print','1');
     if(id)a.set('view',places[id]);
     if(!automatic){
       const name=Object.keys(phase).find(k=>Math.abs(phase[k]-dusk)<.0005);
@@ -67,9 +70,12 @@ function putAddress(){
     if(holding&&id===0)a.set('align',1);
     else for(const k of ['x','y'])if(Math.abs(drag[k])>.001)a.set(k,drag[k].toFixed(3));
     if(Math.abs(drag.zoom-1)>.002)a.set('zoom',drag.zoom.toFixed(3));
-    if((!running)!==still.matches)a.set('still',running?'0':'1');
+    if(!paper&&(!running)!==still.matches)a.set('still',running?'0':'1');
     if(location.href!==u.href)history.replaceState(null,'',u);
   },200)
+}
+function leaf(){
+  showPlate(rack,$('print'),root.dataset.theme,holding?'match':places[id])
 }
 function clock(){
   const start=770,mid=1156,end=1300;
@@ -87,7 +93,16 @@ function clock(){
   const home='../index.html?lang='+root.lang+'&time='+(id===3?'keeper':dusk>.65?'night':'day');
   $('return').href=home;$('original').href=home+'#cafe';
   $('etch').href='../ink/index.html?lang='+root.lang+'&time='+(dusk>.62?'night':'day')+(holding?'&t=192':'');
-  {
+  if(paper){
+    $('clock').textContent=t('sunset');title($('clock'),t('sunset')+' · 19:16');
+    for(const key of ['day','night']){
+      $(key).dataset.time=t(key);
+      title($(key),t(key)+' · '+(key==='day'?'12:50':'21:40'))
+    }
+    for(const [key,tag] of [['day','day'],['clock','sunset'],['night','night']])$(key).setAttribute('aria-pressed',String(mode===tag));
+    $('paper').textContent=t('paper')+' · '+stamp;
+    leaf()
+  }else{
     const media=dusk>.67?'all':'not all',image=dusk>.67?'night.webp':dusk>.388?'dusk.webp':'day.webp';
     if($('noir').media!==media)$('noir').media=media;
     if(root.dataset.live!=='yes'&&$('print').getAttribute('src')!==image)$('print').src=image
@@ -137,7 +152,17 @@ function copy(){
   $('where').href=topics[id][2];$('where').querySelector('span').textContent=topics[id][lang];
   root.dataset.view=places[id];
   sceneText='';clock();badge();playback();spread();
-  if(root.dataset.live==='flat')failure()
+  if(paper){
+    $('load').textContent=t('failed');
+    document.querySelector('[data-t="keys"]').textContent=t('paperKeys');
+    if(id===0){
+      $('passage').textContent=t('paperSail');
+      $('message').textContent=t(holding?'paperSeparate':'paperFind')
+    }
+    if(id===3)$('message').textContent=t('paperBell');
+    $('reset').hidden=true;
+    $('print').alt=t('plate'+(holding?4:id));
+  }
 }
 function dateLight(target,animation=true){
   if(typeof target!=='number')return;
@@ -159,6 +184,12 @@ function adjusted(){
   return position(id,aspect,drag)
 }
 function assisted(automatic=false){
+  if(paper&&id===0){
+    holding=!holding;copy();putAddress();
+    if(holding)toast(t('quiet'));
+    else $('toast').hidden=true;
+    return
+  }
   if(!engine||id!==0)return;
   if(holding&&!automatic){restore();return}
   const pair=lineUp();
@@ -198,6 +229,10 @@ function restore(){
   redraw()
 }
 function travel(next){
+  if(paper){
+    $('toast').hidden=true;holding=false;id=next;copy();putAddress();
+    return
+  }
   if(next===id){restore();return}
   if(!active)return;
   clearTimeout(toastTimer);$('toast').hidden=true;
@@ -324,6 +359,12 @@ function play(){
   running=!running;last=0;playback();redraw();putAddress()
 }
 $('pause').onclick=play;
+$('print').onclick=e=>{
+  if(!paper)return;
+  if(id===0)assisted();
+  if(id===2)openCard(startAt($('print'),e.clientX));
+  if(id===3)ringNow()
+};
 
 // A still on the left, taken through a separate lens. Return to the previous
 // camera in this very frame. We never need another WebGL context or a texture
@@ -392,9 +433,14 @@ function openCard(i){
   letter.dataset.project=d.key;
   [...$('line').children].forEach((el,j)=>el.classList.toggle('selected',j===i));
   stamp($('postage'),i,d,lang,root.dataset.theme==='night');
-  const flat=!photograph(i);
-  letter.classList.toggle('flat',flat);
-  $('takeHome').hidden=flat;
+  const live=photograph(i);
+  letter.classList.remove('flat');
+  $('takeHome').hidden=!live;
+  if(!live)develop($('picture'),i,root.dataset.theme,(ok,printable)=>{
+    if(currentCard!==i)return;
+    letter.classList.toggle('flat',!ok);
+    $('takeHome').hidden=!printable
+  });
   if(!letter.open){letter.showModal();letter.scrollTop=0}
   putAddress()
 }
@@ -413,7 +459,7 @@ async function printCard(){
   try{
     await document.fonts.ready;
     if(!letter.open)return;
-    const d=houses[currentCard],hour=$('clock').textContent;
+    const d=houses[currentCard],hour=$('hour').getAttribute('aria-valuetext');
     const image=keepsake($('picture'),currentCard,d,lang,hour,root.dataset.theme==='night');
     const png=await new Promise((ok,fail)=>image.toBlob(b=>b?ok(b):fail(Error('capture')),'image/png'));
     saveFile(png,'by-the-sea-'+d.key+'-'+hour.replace(':',''));
@@ -421,13 +467,15 @@ async function printCard(){
   finally{saveBusy=false}
 }
 $('mail').onclick=()=>openCard(suggested());
-$('album').onclick=()=>{if(id!==2&&active)travel(2);openCard(suggested())};
+$('album').onclick=()=>{if(id!==2&&(active||paper))travel(2);openCard(suggested())};
 $('returnCard').onclick=()=>letter.close();
 $('prevCard').onclick=()=>turn(-1);
 $('nextCard').onclick=()=>turn(1);
 $('takeHome').onclick=printCard;
 letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
 letter.addEventListener('close',()=>{
+  // close is queued. The visitor may have already opened another address.
+  if(letter.open)return;
   currentCard=-1;last=0;touchMark=null;
   document.title=titles[id][lang]+' · '+t('title');
   putAddress();redraw()
@@ -515,12 +563,16 @@ canvas.addEventListener('wheel',e=>{
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||$('log').open||letter.open)return;
  if(e.key==='Escape'&&rack.classList.contains('spread')){rack.classList.remove('spread');spread();return}
- if(!active||e.target===$('hour'))return;
+ if((!paper&&!active)||e.target===$('hour'))return;
  const inc=e.shiftKey?.019:.066;
  const k=e.key;
  if(/^[1-4]$/.test(k)){if(!e.repeat)travel(+k-1);return}
  if(k==='7'&&!e.repeat){ringNow();return}
  if(e.code==='KeyF'&&!e.repeat){fullscreen();return}
+ if(paper){
+   if(e.code==='KeyR'||k==='Home')travel(id);
+   return
+ }
  if(e.code==='KeyP'&&!e.repeat){saveView();return}
  if((k===' '||k==='Enter')&&e.target===canvas){e.preventDefault();if(!e.repeat)(k===' '?play:()=>id===0?assisted():id===2?openCard(suggested()):ringNow())();return}
  if(e.code==='KeyR'||k==='Home'){restore();return}
@@ -531,23 +583,26 @@ document.addEventListener('keydown',e=>{
    nudge(1,x,y);testRegister();wake()
  }
 });
-new ResizeObserver(redraw).observe(rack);
+new ResizeObserver(()=>paper?leaf():redraw()).observe(rack);
 document.addEventListener('fullscreenchange',spread);
 document.addEventListener('visibilitychange',()=>{last=0;if(!document.hidden)redraw()});
 still.addEventListener('change',e=>{if(e.matches){running=false;tracking=flyer=lightCue=null;playback();redraw()}});
 dark.addEventListener('change',e=>{if(automatic){dusk=e.matches?1:.533;clock();redraw()}});
-function failure(){
- active=false;clearTimeout(loadTimer);
- root.dataset.live='flat';$('still').hidden=false;$('load').hidden=false;$('load').textContent=t('failed');
- $('glass').hidden=true;canvas.hidden=true;$('align').hidden=true;$('caption').textContent=t('room');
- for(const b of [...buttons,$('align'),$('day'),$('night'),$('hour'),$('clock')])b.disabled=true;
- $('message').textContent=t('still');$('mail').hidden=false;firstLetter()
+function printEdition(){
+ active=running=false;paper=true;clearTimeout(loadTimer);
+ drag={x:0,y:0,zoom:1};
+ dusk=dusk>.69?1:dusk>.388?phase.sunset:0;
+ root.dataset.live='flat';$('still').hidden=false;$('load').hidden=false;
+ $('noir').media='not all';$('paper').hidden=false;
+ $('sky').insertBefore($('clock'),$('night'));
+ $('camera').hidden=$('pause').hidden=canvas.hidden=true;
+ copy();firstLetter()
 }
 async function begin(){
  copy();loadTimer=setTimeout(()=>{$('load').textContent=t('preparing');$('load').hidden=false},390);
- if(!('DecompressionStream' in window))return failure();
+ if(params.get('print')==='1'||!('DecompressionStream' in window))return printEdition();
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,stencil:false,powerPreference:'high-performance'});
- if(!gl)return failure();
+ if(!gl)return printEdition();
  const info=gl.getExtension('WEBGL_debug_renderer_info');
  software=info?/(?:swiftshader|llvmpipe|software renderer)/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)):false;
  await new Promise((ok,bad)=>{
@@ -560,4 +615,4 @@ async function begin(){
  canvas.addEventListener('webglcontextrestored',()=>{pausedByContext=false;redraw()});
  playback();redraw()
 }
-begin().catch(e=>{console.warn('By the Sea:',String(e.message||e).slice(0,110));failure()});
+begin().catch(e=>{console.warn('By the Sea:',String(e.message||e).slice(0,110));printEdition()});

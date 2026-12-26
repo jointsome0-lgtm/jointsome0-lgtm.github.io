@@ -147,10 +147,20 @@ details{padding:1px 0;font-size:14px}
  #window.quiet #glass:not(:focus-within):not(:hover){opacity:.55}
 }
 @media print{header,.deck,#glass,.status{display:none}#window{aspect-ratio:2/1}html,body,.folio{height:auto}#still[hidden]{display:block!important}}
-html[data-live=flat] #still img{object-fit:contain}
-html[data-live=flat] #route,html[data-live=flat] .sky{display:none}
-html[data-live=flat] #load{max-width:min(94%,650px);top:auto;bottom:14px}
-html[data-live=flat] .deck{display:flex}
+html[data-live=flat] #still img{object-fit:contain;object-position:center}
+html[data-live=flat]:is([data-view=pier],[data-view=light]) #still img[data-roll=tall]{object-position:24% center}
+html[data-live=flat]:not([data-view=boat]) #still img{cursor:pointer}
+html[data-live=flat] #course{display:none}
+html[data-live=flat] #load{width:1px;height:1px;clip-path:inset(100%);padding:0;overflow:hidden}
+html[data-live=flat] :is(#day,#night,#clock)[aria-pressed=true]{color:var(--signal);text-decoration:underline;text-underline-offset:.28em}
+html[data-live=flat] #clock{margin:0 4px;width:auto;min-width:45px}
+#paper{padding:0 4px 0 13px;font-size:12px;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+@media(min-width:911px) and (min-height:546px){
+ html[data-live=flat] #day:after{content:attr(data-time)}
+ html[data-live=flat] #night:before{content:attr(data-time)}
+ html[data-live=flat] #clock{margin:0 14px}
+}
+@media(max-width:360px){html[data-live=flat] #clock{width:44px;font-size:13px;margin:0}}
 #credit:after{inset:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--paper:#0a1725;--ink:#fff1d5;--hint:#b1c1cf;--signal:#ffc36d;color-scheme:dark}}
 @media (max-width:308px){.name{padding-left:0}.brand svg{display:none}}

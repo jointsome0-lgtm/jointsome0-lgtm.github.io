@@ -48,10 +48,13 @@ function lightroom(scene,groups,chart,u) {
      fragmentShader:`varying vec2 uvv;varying vec3 color;varying float lamp;uniform float dusk,ink,lit,cabin;
       void main(){
        float m=length(uvv);float h=exp(-m*4.4)*(1.-smoothstep(.7,1.,m))*.49+exp(-m*10.)*.86;
-       if(lamp==1.||lamp==4.)h+=.30*exp(-abs(uvv.y)*95.)*exp(-m*3.7);
+       // A constant varying can round differently on the two triangles of
+       // the same halo. Recover the discrete kind before testing the lamp.
+       float kind=floor(lamp+.5);
+       if(kind==1.||kind==4.)h+=.30*exp(-abs(uvv.y)*95.)*exp(-m*3.7);
        float dim=smoothstep(.285,.741,dusk);
-       if(lamp==3.)dim=max(dim,lit);
-       if(lamp==4.)dim=max(dim,cabin);
+       if(kind==3.)dim=max(dim,lit*(.38+.62*dim));
+       if(kind==4.)dim=max(dim,cabin);
        gl_FragColor=vec4(h*color*dim*(1.-.84*ink),1.);
       }`});
    const s=new T.Mesh(geo,mat);s.frustumCulled=false;s.renderOrder=20;
