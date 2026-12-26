@@ -4,7 +4,7 @@ export const titles=[
 export const leads=[
  ["Move the camera until the mast light rests on the paper sail.","Подвинь камеру так, чтобы огонь мачты лёг на бумажный парус."],
  ["The boat stayed in port. No fish at the café today.","Лодка осталась в порту. Сегодня в кафе рыбы нет."],
- ["One letter on each scallop. Read the awning from left to right.","По букве на каждой складке. Прочти маркизу слева направо."],
+ ["Tap the café, post office or power station for a postcard.","Нажми на кафе, почту или станцию — получишь открытку."],
  ["Try the bronze bell. Watch for the light on the boat.","Коснись бронзового колокола. Следи за огоньком лодки."]
 ];
 export const notes=[
@@ -36,7 +36,7 @@ export const labels={
  stage:['A coastal town in 3D. Drag to move, pinch to zoom.','Приморский город в 3D. Веди пальцем или мышью, чтобы двигаться. Сведи два пальца, чтобы отдалить камеру.'],
  exit:['Close','Закрыть'],return:['The illustrated story','Иллюстрированная история'],
  directions:['At the controls','Управление'],
- keys:['Drag to move. Pinch, scroll or press + and − to zoom. Double-click to reset. Keys 1–4 change the view. Use the arrows for fine adjustments, 7 to ring the bell and the camera to save your own still. Tap the clock for sunset.','Веди пальцем или мышью. Масштаб — двумя пальцами, колёсиком или клавишами + и −. Двойной щелчок вернёт камеру на место. Цифры 1–4 меняют вид, стрелки уточняют положение, 7 — удар в колокол. Фотоаппарат сохранит кадр. Нажми на часы, чтобы увидеть закат.'],
+ keys:['Drag to move. Pinch, scroll or press + and − to zoom. Double-click to reset. Keys 1–4 change the view. Use the arrows for fine adjustments, 7 to ring the bell and the camera to save your own still. Tap the clock for sunset. At the café, drag left to reach the far end of the street. Open a card with Enter and turn it with the arrow keys.','Веди пальцем или мышью. Масштаб — двумя пальцами, колёсиком или клавишами + и −. Двойной щелчок вернёт камеру на место. Цифры 1–4 меняют вид, стрелки уточняют положение, 7 — удар в колокол. Фотоаппарат сохранит кадр. Часы вернут закат. У кафе потяни улицу влево, чтобы увидеть станцию. Enter откроет открытку, а стрелки перелистнут.'],
  craft:['Agniv made the world of sagents. Opus modelled the harbour and the figures. Astra gave them colour, light, sound and a camera in Three.js. No generated paintings were used in the 3D scene.','Мир sagents придумал Agniv. Opus построил порт и фигуры. Astra добавила цвет, свет, звук и камеру в Three.js. Картинки из генератора в 3D-сцене не использовались.'],
  credits:['Story and credits','История и авторы'],
  scene:['Opening the harbour…','Открываю гавань…'],
@@ -44,5 +44,13 @@ export const labels={
  failed:['Still edition. Open a WebGL 2 browser to move the camera.','Открыт неподвижный оттиск. Для движения камеры нужен WebGL 2.'],
  ringed:['A ·–     /     O –––','А ·–     /     О –––'],
  still:['Print from the 3D model.','Оттиск с трёхмерной модели.'],
+ shop:['Open the three postcards','Открыть три открытки'],
+ letter:['Postcard','Открытка'],
+ prevCard:['Previous postcard','Предыдущая открытка'],
+ nextCard:['Next postcard','Следующая открытка'],
+ backToStreet:['Back to the street','Вернуться на улицу'],
+ takeHome:['Save this postcard as a PNG','Сохранить эту открытку в PNG'],
+ album:['Three postcards','Три открытки'],
+ fileBad:['Could not save the card','Не удалось сохранить открытку'],
  room:['Two boats, one light','Две лодки, один огонь']
 };

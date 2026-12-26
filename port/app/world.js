@@ -17,7 +17,7 @@ export async function harbour(canvas){
  const mirror=new T.WebGLRenderTarget(640,320,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true});
  const sun=resources.town.meta.lights.find(a=>a.at(-1)==='great');
  const U0=U({
-    tm:0,dusk:1,ink:0,bell:0,signal:0,cabin:0,lit:0,contact:resources.deck.contact,wave:1,silk:grain(),mirrored:0,
+    tm:0,dusk:1,ink:0,bell:0,signal:0,cabin:0,lit:0,contact:resources.deck.contact,street:resources.town.contact,wave:1,silk:grain(),mirrored:0,
     pixels:new T.Vector2(),pool:mirror.texture,reflected:new T.Matrix4(),
     beacon:vec(...sun),lantern:vec(...resources.deck.meta.lamp),boat:vec()
  });

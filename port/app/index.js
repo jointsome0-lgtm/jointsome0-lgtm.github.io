@@ -4,6 +4,8 @@ import {places,position,path,register,clamp} from './route.js';
 import {labels,titles,leads,topics,notes} from './labels.js';
 import {bronze,signals} from './sound.js';
 import {Vector3} from 'three';
+import {houses,doors,moments,postcardView} from './letters.js';
+import {stamp,keepsake} from './press.js';
 
 const $=id=>document.getElementById(id),root=document.documentElement,canvas=$('stage'),rack=$('window');
 const dark=matchMedia('(prefers-color-scheme: dark)'),still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,7 +15,8 @@ const validNumber=(k,base,lo,hi)=>params.get(k)?.trim()&&Number.isFinite(Number(
 const buttons=Array.from(document.querySelectorAll('[data-place]'));
 const pointer=new Map();
 let ru=/^ru/i.test(params.get('lang')||navigator.language),lang=+ru;
-let id=Math.max(0,places.indexOf(params.get('view')));
+let wanted=houses.findIndex(d=>d.key===params.get('card'));
+let id=wanted>=0?2:Math.max(0,places.indexOf(params.get('view')));
 let automatic=!params.has('time')&&!params.has('sun');
 let dusk=validNumber('sun',phase[params.get('time')]??(dark.matches?1:.533),0,1);
 if(!Number.isFinite(dusk))dusk=dark.matches?1:.533;
@@ -60,6 +63,7 @@ function putAddress(){
       const name=Object.keys(phase).find(k=>Math.abs(phase[k]-dusk)<.0005);
       if(name)a.set('time',name);else a.set('sun',dusk.toFixed(3))
     }
+    if(currentCard>=0&&letter.open)a.set('card',houses[currentCard].key);
     if(holding&&id===0)a.set('align',1);
     else for(const k of ['x','y'])if(Math.abs(drag[k])>.001)a.set(k,drag[k].toFixed(3));
     if(Math.abs(drag.zoom-1)>.002)a.set('zoom',drag.zoom.toFixed(3));
@@ -92,6 +96,7 @@ function clock(){
 function badge(){
   $('reset').hidden=!holding&&Math.abs(drag.x)+Math.abs(drag.y)+Math.abs(drag.zoom-1)<.005;
   $('align').hidden=id!==0;
+  $('mail').hidden=id!==2;
   $('align').setAttribute('aria-pressed',String(holding));
   titleFor('align',holding?'reset':'align');
   const next=holding?t('held'):titles[id][lang];
@@ -125,6 +130,8 @@ function copy(){
   });
   $('lang').lang=ru?'en':'ru';$('lang').textContent=ru?'EN':'RU';title($('lang'),ru?'English':'Русский');
   for(const k of ['reset','camera','day','night','exit','return'])titleFor(k);
+  titleFor('mail','shop');titleFor('returnCard','backToStreet');
+  for(const key of ['prevCard','nextCard','takeHome'])titleFor(key);
   titleFor('credit','credits');titleFor('story','log');titleFor('sound','bell');titleFor('hour','time');
   $('leaf').textContent=titles[id][lang];$('passage').textContent=notes[id][lang];
   $('where').href=topics[id][2];$('where').querySelector('span').textContent=topics[id][lang];
@@ -170,7 +177,7 @@ function level(){
 }
 function nudge(s,x,y){
   if(!active)return;
-  flyer=tracking=null;
+  flyer=tracking=null;canvas.classList.remove('address');
   if(x||y)holding=false;
   drag.x+=x;drag.y+=y;drag.zoom*=s;
   if(!running||still.matches||software)lit=holding?1:0;
@@ -194,13 +201,14 @@ function travel(next){
   if(next===id){restore();return}
   if(!active)return;
   clearTimeout(toastTimer);$('toast').hidden=true;
+  canvas.classList.remove('address');
   const from=cam||adjusted();
   id=next;drag={x:0,y:0,zoom:1};holding=false;lit=0;tracking=null;
   flyer=still.matches||software||!running?null:{a:from,start:performance.now(),duration:1610};
   copy();redraw();putAddress()
 }
 function queue(){
-  if(raf||document.hidden||pausedByContext||!active||$('log').open)return;
+  if(raf||document.hidden||pausedByContext||!active||$('log').open||letter.open)return;
   raf=requestAnimationFrame(tick)
 }
 function notStill(ts){
@@ -221,7 +229,7 @@ function refresh(ts,animation){
 }
 function tick(ts){
   raf=0;
-  if(!active||pausedByContext||document.hidden||$('log').open)return;
+  if(!active||pausedByContext||document.hidden||$('log').open||letter.open)return;
   const elapsed=(ts-ring)*.001;
   const bellMotion=elapsed<5.45&&elapsed>=0&&!still.matches;
   const moving=notStill(ts);
@@ -258,7 +266,7 @@ function tick(ts){
   engine.draw({...cam,dusk,time,lit,preview:software&&(moving||running||bellMotion),...(bellMotion?signals(elapsed):{})});
   submitted();dirty=false;last=ts;
   if(root.dataset.live!=='yes'){
-    root.dataset.live='yes';$('still').hidden=true;$('load').hidden=true;clearTimeout(loadTimer);wake()
+    root.dataset.live='yes';$('still').hidden=true;$('load').hidden=true;clearTimeout(loadTimer);wake();firstLetter()
   }
   if(moving||wasMoving||running||bellMotion||lit!==goal||lampWasOn)queue();
   wasMoving=moving;lampWasOn=bellMotion
@@ -282,9 +290,7 @@ async function saveView(){
     engine.size(width,height,out);
     engine.draw({...cam,time,dusk,lit});
     const raw=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('capture')),'image/png'));
-    const a=document.createElement('a');a.href=URL.createObjectURL(raw);
-    a.download='by-the-sea-'+places[id]+'-'+$('clock').textContent.replace(':','')+'.png';
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    saveFile(raw,'by-the-sea-'+places[id]+'-'+$('clock').textContent.replace(':',''));
     $('toast').hidden=true;
   }catch{toast(t('badShot'))}
   finally{saveBusy=false;redraw()}
@@ -318,7 +324,137 @@ function play(){
   running=!running;last=0;playback();redraw();putAddress()
 }
 $('pause').onclick=play;
+
+// A still on the left, taken through a separate lens. Return to the previous
+// camera in this very frame. We never need another WebGL context or a texture
+// made from the user's screen.
+const letter=$('postcard');
+let currentCard=-1,look=null,lastAim=0,touchMark=null;
+function door(x,y){
+  if(!engine||id!==2||flyer||!active||!cam||letter.open)return -1;
+  look ||= doors(engine);
+  const r=canvas.getBoundingClientRect();
+  return look((x-r.left)/r.width,(y-r.top)/r.height)
+}
+function suggested(){
+  if(active&&cam&&id===2&&!flyer){
+    const r=canvas.getBoundingClientRect(),i=door(r.left+r.width*.50,r.top+r.height*.596);
+    if(i>=0)return i
+  }
+  return id===2&&drag.x>.28?(drag.x>.79?2:1):0
+}
+const contactSheet=new Map();
+let plateTime='',players;
+function photograph(n){
+  if(!active||!engine||!cam||pausedByContext)return false;
+  const page=$('picture'),r=engine.renderer;
+  const drawing=page.getContext('2d',{alpha:false});
+  if(!drawing)return false;
+  try{
+    const moment=dusk+':'+time;
+    if(plateTime!==moment){contactSheet.clear();plateTime=moment}
+    if(!contactSheet.has(n)){
+      players ||= moments(engine);
+      const extra=players[n];
+      const proof=document.createElement('canvas');proof.width=page.width;proof.height=page.height;
+      try{
+        if(extra)engine.scene.add(extra);
+        engine.size(page.width,page.height,1);
+        engine.draw({...postcardView(n),time,dusk});
+        proof.getContext('2d',{alpha:false}).drawImage(canvas,0,0,proof.width,proof.height);
+        if(r.getContext().isContextLost())return false;
+        contactSheet.set(n,proof)
+      }finally{
+        if(extra)engine.scene.remove(extra);
+        engine.size(width,height,scale);
+        engine.draw({...cam,time,dusk,lit})
+      }
+    }
+    drawing.drawImage(contactSheet.get(n),0,0);
+    return true
+  }catch{return false}
+}
+function openCard(i){
+  if(i<0||i>=houses.length)return;
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  rack.classList.remove('spread');canvas.classList.remove('address');
+  if($('log').open)$('log').close();
+  const d=houses[i];currentCard=i;
+  $('takeHome').querySelector('span').textContent='PNG';
+  const target=$('repository');
+  target.href='https://github.com/jointsome0-lgtm/'+d.key;
+  target.querySelector('b').textContent=d.key;
+  $('serial').textContent='№ 0'+(i+1);
+  $('cardName').textContent=d.name[lang];
+  $('voice').textContent=d.quote[lang];
+  $('margin').textContent=d.note[lang];
+  document.title=d.name[lang]+' · '+d.key+' · '+t('title');
+  letter.dataset.project=d.key;
+  [...$('line').children].forEach((el,j)=>el.classList.toggle('selected',j===i));
+  stamp($('postage'),i,d,lang,root.dataset.theme==='night');
+  const flat=!photograph(i);
+  letter.classList.toggle('flat',flat);
+  $('takeHome').hidden=flat;
+  if(!letter.open){letter.showModal();letter.scrollTop=0}
+  putAddress()
+}
+function turn(d){
+  if(!letter.open)return;
+  openCard((currentCard+d+houses.length)%houses.length)
+}
+function saveFile(blob,name){
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download=name+'.png';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+async function printCard(){
+  if(saveBusy||!letter.open||$('takeHome').hidden)return;
+  saveBusy=true;
+  try{
+    await document.fonts.ready;
+    if(!letter.open)return;
+    const d=houses[currentCard],hour=$('clock').textContent;
+    const image=keepsake($('picture'),currentCard,d,lang,hour,root.dataset.theme==='night');
+    const png=await new Promise((ok,fail)=>image.toBlob(b=>b?ok(b):fail(Error('capture')),'image/png'));
+    saveFile(png,'by-the-sea-'+d.key+'-'+hour.replace(':',''));
+  }catch{$('takeHome').querySelector('span').textContent=t('fileBad')}
+  finally{saveBusy=false}
+}
+$('mail').onclick=()=>openCard(suggested());
+$('album').onclick=()=>{if(id!==2&&active)travel(2);openCard(suggested())};
+$('returnCard').onclick=()=>letter.close();
+$('prevCard').onclick=()=>turn(-1);
+$('nextCard').onclick=()=>turn(1);
+$('takeHome').onclick=printCard;
+letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
+letter.addEventListener('close',()=>{
+  currentCard=-1;last=0;touchMark=null;
+  document.title=titles[id][lang]+' · '+t('title');
+  putAddress();redraw()
+});
+letter.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowLeft'?-1:1)}
+  if(e.code==='KeyP'){e.preventDefault();printCard()}
+});
+letter.addEventListener('pointerdown',e=>{
+  touchMark=e.pointerType==='touch'&&e.isPrimary&&!e.target.closest('a,button')?point(e):null
+});
+letter.addEventListener('pointerup',e=>{
+  if(!touchMark)return;
+  const [x,y]=touchMark;touchMark=null;
+  const dx=e.clientX-x;
+  if(Math.abs(dx)>Math.max(39,Math.abs(e.clientY-y)*1.45))turn(dx<0?1:-1)
+});
+letter.addEventListener('pointercancel',()=>{touchMark=null});
+canvas.addEventListener('pointerleave',()=>canvas.classList.remove('address'));
+function firstLetter(){
+  if(wanted<0)return;
+  const i=wanted;wanted=-1;
+  if(!$('log').open&&id===2)openCard(i)
+}
 function hit(x,y){
+ if(id===2){const i=door(x,y);if(i>=0)openCard(i);return}
  const rect=canvas.getBoundingClientRect();
  const factor=p=>{
    const clip=new Vector3(...p).project(engine.camera);
@@ -343,14 +479,21 @@ canvas.onpointerdown=e=>{
   else {dist0=distance();if(swipe)swipe.moved=true}
 };
 canvas.onpointermove=e=>{
-  if(!pointer.has(e.pointerId)){wake();return}
+  if(!pointer.has(e.pointerId)){
+    wake();
+    if(id===2&&e.pointerType==='mouse'&&performance.now()-lastAim>52){
+      lastAim=performance.now();
+      canvas.classList.toggle('address',door(...point(e))>=0)
+    }
+    return
+  }
   const [px,py]=pointer.get(e.pointerId);
   pointer.set(e.pointerId,point(e));
   if(pointer.size===2){
     const d=distance();if(dist0>5&&d>5)nudge(d/dist0,0,0);dist0=d;return
   }
   if(pointer.size!==1||!swipe)return;
-  if(Math.hypot(e.clientX-swipe.start[0],e.clientY-swipe.start[1])>2)swipe.moved=true;
+  if(Math.hypot(e.clientX-swipe.start[0],e.clientY-swipe.start[1])>(e.pointerType==='touch'?6:2))swipe.moved=true;
   if(!swipe.moved)return;
   nudge(1,-(e.clientX-px)*2.12/Math.min(width,height),(e.clientY-py)*1.93/Math.min(width,height));
 };
@@ -370,7 +513,7 @@ canvas.addEventListener('wheel',e=>{
  e.preventDefault();wake();nudge(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?16:1),-275,275)*.00163),0,0)
 },{passive:false});
 document.addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey||$('log').open)return;
+ if(e.metaKey||e.ctrlKey||e.altKey||$('log').open||letter.open)return;
  if(e.key==='Escape'&&rack.classList.contains('spread')){rack.classList.remove('spread');spread();return}
  if(!active||e.target===$('hour'))return;
  const inc=e.shiftKey?.019:.066;
@@ -379,7 +522,7 @@ document.addEventListener('keydown',e=>{
  if(k==='7'&&!e.repeat){ringNow();return}
  if(e.code==='KeyF'&&!e.repeat){fullscreen();return}
  if(e.code==='KeyP'&&!e.repeat){saveView();return}
- if((k===' '||k==='Enter')&&e.target===canvas){e.preventDefault();if(!e.repeat)(k===' '?play:()=>id===0?assisted():ringNow())();return}
+ if((k===' '||k==='Enter')&&e.target===canvas){e.preventDefault();if(!e.repeat)(k===' '?play:()=>id===0?assisted():id===2?openCard(suggested()):ringNow())();return}
  if(e.code==='KeyR'||k==='Home'){restore();return}
  if(k==='+'||k==='='||k==='-'){e.preventDefault();nudge(k==='-'?.89:1.12,0,0);return}
  if(k.startsWith('Arrow')){
@@ -398,7 +541,7 @@ function failure(){
  root.dataset.live='flat';$('still').hidden=false;$('load').hidden=false;$('load').textContent=t('failed');
  $('glass').hidden=true;canvas.hidden=true;$('align').hidden=true;$('caption').textContent=t('room');
  for(const b of [...buttons,$('align'),$('day'),$('night'),$('hour'),$('clock')])b.disabled=true;
- $('message').textContent=t('still')
+ $('message').textContent=t('still');$('mail').hidden=false;firstLetter()
 }
 async function begin(){
  copy();loadTimer=setTimeout(()=>{$('load').textContent=t('preparing');$('load').hidden=false},390);

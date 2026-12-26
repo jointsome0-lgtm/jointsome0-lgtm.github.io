@@ -27,18 +27,26 @@ The sail is about five metres from the camera. The mast is more than two hundred
 
 </details>
 
+## Three doors on the quay
+
+[Step ashore](https://jointsome0-lgtm.github.io/port/?view=cafe&time=sunset) and tap the awning, the sealed envelope or the fan. On a phone, drag the street to the left. Each façade gives you a postcard. The time on the cancel is story time. The time printed next to the photograph is yours.
+
+[12:50 · Café Anchor](https://jointsome0-lgtm.github.io/port/?time=sunset&card=sagents) · [12:54 · Post office](https://jointsome0-lgtm.github.io/port/?time=sunset&card=harness-talk) · [13:07 · Power station](https://jointsome0-lgtm.github.io/port/?time=night&card=simple-serving)
+
+Use the envelope button or press Enter on the café view. Turn a card with the arrows or a swipe. Press P or tap PNG to take one home. The browser renders a new 2160 × 1440 print at the current light setting. Open the GitHub link to visit the repository.
+
 ## At the controls
 
 - **1–4** · pier, boat, café, lighthouse. **Arrows** · move. Hold **Shift** for finer steps. **R** or double-click · reset.
 - **7** · ring the bell. Listen for the echo over the water. **F** · full screen. **P** · save a clean frame.
-- With the picture focused, **Space** toggles motion and **Enter** lines up the light on the pier or rings the bell elsewhere. Reduced motion and software renderers start still. Audio starts only on request.
+- With the picture focused, **Space** toggles motion and **Enter** lines up the light on the pier, opens a card on the quay or rings the bell elsewhere. Reduced motion and software renderers start still. Audio starts only on request.
 - No WebGL 2? The first spread remains readable. [Noon](day.webp) · [Sunset](dusk.webp) · [Night](night.webp).
 
 ## The harbour workshop
 
 Opus built the harbour, people and paper props for the ink edition. Astra adapted the models for the web, dressed the boat and the keeper, and built the light, water, sound and camera. The town, both boats, the cat, the keeper and his bronze **bel** are meshes. The sky, the mountains and the rippling reflection are shaders. No ImageGen pictures, video backdrops or external services are used here. The [painted story](https://jointsome0-lgtm.github.io/) is a separate edition.
 
-[Model reader](app/geometry.js) · [Scene and reflection pass](app/world.js) · [Materials](app/studio.js) · [Sky and water](app/sky.js) · [Lamps](app/light.js) · [Bell](app/sound.js) · [Controls](app/index.js) · [Text](app/labels.js)
+[Model reader](app/geometry.js) · [Scene and reflection pass](app/world.js) · [Materials](app/studio.js) · [Sky and water](app/sky.js) · [Lamps](app/light.js) · [Bell](app/sound.js) · [Controls](app/index.js) · [Text](app/labels.js) · [Picking, letters and the cat](app/letters.js) · [Ink and postmarks](app/press.js)
 
 Open `index.html` directly. The model is a local gzip-compressed, quantised mesh pack in `model.js`. The script loads it without a web server. To rebuild the browser bundle from this directory, use Node with `three@0.180.0` and `esbuild@0.25.10` installed locally:
 

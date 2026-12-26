@@ -34,7 +34,7 @@ const fragment=`
 varying vec3 w,dir;varying vec4 paint,illum;
 uniform vec3 boat;
 uniform float mirrored,signal,cabin,lit;
-uniform sampler2D contact;
+uniform sampler2D contact,street;
 `+shared+`
 void main(){
  if(mirrored>.5&&w.z< -1.32)discard;
@@ -63,9 +63,33 @@ void main(){
    shadow=.62+.38*shadow;
    ao=.42+ao*.58;
  }
+ // Oblique bake: 34 x 14 metres along the three shopfronts. Sun, sky and
+ // the street lamps have separate channels; nothing here locks the colour.
+ float pavement=0.;
+ if(s==42.||id==14.||s==24.){
+   vec2 axis=normalize(vec2(.751,-.660));
+   vec2 q=mat2(axis.x,-axis.y,axis.y,axis.x)*(w.xy-vec2(11.6,97.6));
+   vec2 uv=(q+vec2(0.,6.))/vec2(34.,14.);
+   vec4 edges=smoothstep(vec4(.008),vec4(.075),vec4(uv,1.-uv));
+   pavement=edges.x*edges.y*edges.z*edges.w*(1.-smoothstep(.05,.124,abs(w.z)))*smoothstep(.73,.997,N.z);
+   vec3 o=texture2D(street,uv).rgb;
+   shadow=mix(shadow,.07+.93*o.g,pavement);
+   ao=mix(ao,.068+.932*o.r,pavement);
+   heat=mix(heat,o.b*(.165+.835*o.r),pavement);
+   if(s==42.){
+     vec2 v=q*vec2(1.82,2.85);v.x+=floor(v.y)*.5;
+     float stone=lace(floor(v)*.941);
+     vec2 m=abs(fract(v)-.5);
+     float mortar=smoothstep(.438,.485,max(m.y,m.x));
+     a*=mix(1.,.883+.14*stone+.093*lace(v*2.)-.25*mortar,1.-smoothstep(21.,68.,dist));
+   }
+ }
  float brush=0.;
  // Use a different cutting tool for each material.
- if(s==9.||s==10.||s==27.){
+ if(id==14.){
+   vec2 pl=mat2(.93969,.34202,-.34202,.93969)*(w.xy-vec2(19.997,95.5));
+   a*=.876+.26*lace(pl*vec2(1.92,59.));
+ }else if(s==9.||s==10.||s==27.){
    vec2 plank=mat2(.97437,-.22495,.22495,.97437)*(w.xy-vec2(-.20,4.75));
    vec2 p=vec2(plank.x*3.5,plank.y*156.);
    if(s==10.)p=vec2(w.z*4.5,(w.x+w.y)*137.);
@@ -113,6 +137,7 @@ void main(){
    heat*=.90+.092*sin(tm*.36+w.y*.35);
    warm=(a*1.023+vec3(.28,.183,.095))*amberLight*pow(heat,.8);
    nightSky+=edge*vec3(.06,.049,.035);
+   nightSky*=mix(1.,ao,pavement);
  }else{
    vec3 to=lantern-w;float d=length(to);to/=max(.001,d);
    float lambert=max(0.,dot(to,N));
@@ -161,7 +186,7 @@ void main(){
     c=mix(c,vec3(1.,.95,.68)*(.97+.08*N.z),lit);
  }
  if(s==36.||s==37.)c+=a*(s==36.?.36:.42)*(.48+upward*.33+.4*n);
- if(s==38.||s==39.||s==40.||s==41.){
+ if(s==38.||s==39.||(s==40.&&w.y>155.)||s==41.){
    vec3 q=w-boat;
    vec2 p=vec2(q.x-q.y*.192,q.z);
    float flecks=lace(vec2(p.x*5.,p.y*52.));

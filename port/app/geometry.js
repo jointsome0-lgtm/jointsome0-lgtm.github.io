@@ -10,7 +10,7 @@ const pigments={
   enamel:'fff4cb',gullwing:'6c7e88',claw:'ffb223',net:'3f7174',vent:'26353b',flagred:'f63823',teak:'784936',lapis:'184359',twine:'eece8e',copper:'be7a39',hull:'ce3f2b', deck:'a4805c',bulwark:'16505c',cabin:'fff3ce',lamp:'fff4cc',crate:'ca864a',rubber:'252734'
 };
 const types={
-  enamel:36,flagred:37,hull:38,cabin:39,copper:23,teak:40,net:41,gold:30,darkbrass:31,fresnel:32,scarf:33,canvas:34,threads:35,
+  paving:42,enamel:36,flagred:37,hull:38,cabin:39,copper:23,teak:40,net:41,gold:30,darkbrass:31,fresnel:32,scarf:33,canvas:34,threads:35,
   wheat:14,honey:14,apricot:14,warmhair:13,darkhair:13,walnut:13,brass:23,
   lampwin:1,lampdim:2,bulb:3,lampglass:3,lantern:4,globe:5,flame:6,paperlit:7,lamp:8,
   plank:9,pile:10,skin:11,cat:12,hair:13,fair:14,tee:15,dress:15,towelwhite:15,towelred:15,shorts:15,
@@ -79,6 +79,7 @@ async function open() {
       if(o==='lantern')anim=10;
       if(o==='sash')anim=11;
       if(o==='pennant')anim=13;
+      if(o==='tables'&&z<.04)anim=14;
       if(o==='watch'||o==='keeperbox')anim=12;
       radiance[4*i+3]=anim;
       group[i]=id[i]
@@ -95,9 +96,10 @@ async function open() {
     book[name]={geo,wire,meta:d,group};
     if(d.shade){
       const m=get(d.shade);
-      const light=new Uint8Array(d.side*d.side*4);
+      const rows=d.rows||d.side;
+      const light=new Uint8Array(d.side*rows*4);
       for(let s=0,j=0;s<m.length;s+=3,j+=4){light[j]=m[s];light[j+1]=m[s+1];light[j+2]=m[s+2];light[j+3]=255}
-      const occluder=new T.DataTexture(light,d.side,d.side);
+      const occluder=new T.DataTexture(light,d.side,rows);
       occluder.minFilter=occluder.magFilter=T.LinearFilter;occluder.needsUpdate=true;
       book[name].contact=occluder
     }

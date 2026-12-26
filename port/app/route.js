@@ -14,6 +14,19 @@ const stock=[
 export function position(id,aspect,drag){
  const k=stock[id],portrait=clamp((1.54-aspect)/.75,0,1);
  const e=xyz(k.eye,k.eye2,portrait),a=xyz(k.at,k.at2,portrait);
+ // Follow the curve of the quay. On a portrait screen the café fills the
+ // first frame, so the positive half of the gesture must reach the turbine.
+ if(id===2&&drag.x>0){
+   const u=drag.x;
+   const s=xyz([15.87,49.98,5.73],[22.32,59.12,3.52],portrait);
+   const eye=xyz(e,s,u),at=xyz(a,[33.55,82.05,4.43],u);
+   eye[0]-=Math.sin(Math.PI*u)*1.09;
+   eye[1]-=Math.sin(Math.PI*u)*1.84;
+   eye[2]+=k.z*drag.y;
+   at[1]-=Math.sin(Math.PI*u)*1.09;
+   const vfov=Math.max(Math.tan(k.v*Math.PI/360),Math.tan(k.h*Math.PI/360)/aspect);
+   return {eye,dir:at.map((v,i)=>v-eye[i]),fov:Math.atan(Math.min(1.39,vfov)/drag.zoom)*360/Math.PI}
+ }
  const dx=e[0]-a[0],dy=e[1]-a[1],q=drag.x*k.x/Math.hypot(dx,dy);
  const eye=[a[0]+dx*Math.cos(q)-dy*Math.sin(q),a[1]+dx*Math.sin(q)+dy*Math.cos(q),e[2]+k.z*drag.y];
  const dir=[a[0]-eye[0],a[1]-eye[1],a[2]-eye[2]];
