@@ -61,7 +61,7 @@ h1{font-size:clamp(31px,2.45vw,40px);line-height:1.04}
 #scale:hover .i,#scale:focus-visible .i,#scale[aria-pressed=true] .i{color:var(--rust)}
 [data-time=keeper] #scale span:before,[data-time=keeper] #scale span:after{left:calc(50% - 1px)}
 [data-time=keeper] #scale .i{border-radius:50%;box-shadow:0 0 0 1px var(--rust),0 0 12px -1px #efad453d}
-[data-time=keeper] .bell-script{left:89.28%;top:20.45%;width:3.43%;opacity:.93;transform:rotate(-1.5deg)}
+:is([data-time=keeper] #painting,[data-print=keeper])>.bell-script{left:89.28%;top:20.45%;width:3.43%;opacity:.93;transform:rotate(-1.5deg)}
 @media(min-width:636px) and (max-width:900px){#scale .i{width:27px;height:27px}}
 /* Nothing printed on a building is a UI label. Markers are opt-in. */
 .harbour{position:relative;isolation:isolate}
@@ -70,7 +70,7 @@ h1{font-size:clamp(31px,2.45vw,40px);line-height:1.04}
 .painting{width:100%;aspect-ratio:2;position:relative;isolation:isolate}
 .panorama{display:block;width:100%;height:100%;pointer-events:none;user-select:none;object-fit:fill}
 .bell-script{position:absolute;left:91.93%;top:19.14%;width:2.7%;opacity:.76;transform:rotate(1deg);pointer-events:none}
-[data-time=night] .bell-script{left:90.08%;top:34.4%;width:4.08%;opacity:.82;transform:rotate(-2deg)}
+:is([data-time=night] #painting,[data-print=night])>.bell-script{left:90.08%;top:34.4%;width:4.08%;opacity:.82;transform:rotate(-2deg)}
 #sea,#places{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #sea{mix-blend-mode:screen}
 .spot{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:max(44px,var(--w));height:max(44px,var(--h));top:var(--y);left:var(--x);pointer-events:auto;border-radius:34%;touch-action:auto;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -262,7 +262,7 @@ html:has(#reader[open]){overflow:hidden}
  .title .brand{width:38px}.byline{font-size:9.8px}.actions{gap:11px}.actions .lang{padding-left:11px}
 }
 @media(max-width:359px){.title .brand{display:none}}
-@media(prefers-reduced-motion:reduce){ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important} }
+.exposure{overflow:hidden;pointer-events:none;position:absolute;top:0;z-index:3}
 /* A physical copy can go home with the reader. */
 #paper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(3rem,9vw,11rem);align-items:center;border-top:1px solid var(--line);padding:clamp(66px,7vw,115px) 0}
 #souvenir{font-size:clamp(42px,4.15vw,66px);line-height:.99;max-width:10em;text-wrap:balance;margin:.36em 0 .45em}

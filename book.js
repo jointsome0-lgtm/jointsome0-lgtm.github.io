@@ -296,6 +296,19 @@ function updateAddress(kind, value){
 }
 let timeChosen=/^#(night|day|keeper)$/.test(location.hash)||new URLSearchParams(location.search).has('time');
 let nextTime=0;
+// Keep just the old view through this window, never a snapshot of the page or dialog.
+function dissolve(){
+  const old=document.createElement('div'), pane=scroller.getBoundingClientRect();
+  old.className='exposure';old.setAttribute('aria-hidden','true');
+  Object.assign(old.style,{left:scroller.offsetLeft+'px',width:pane.width+'px',height:pane.height+'px'});
+  const copy=document.createElement('div'), picture=new Image(), mark=painting.querySelector('.bell-script');
+  copy.className='painting';copy.style.width=painting.getBoundingClientRect().width+'px';
+  copy.style.left=-scroller.scrollLeft+'px';copy.dataset.print=scene;
+  picture.className='panorama';picture.alt='';picture.src=image.currentSrc||image.src;
+  copy.append(picture,mark.cloneNode());old.append(copy);$('harbour').append(old);
+  const clip=old.animate([{opacity:1},{opacity:0}],{duration:355,easing:'ease-in-out'});
+  clip.finished.then(()=>old.remove(),()=>old.remove());
+}
 async function setCover(time, user=false) {
   stopSignal();
   const rev=++nextTime;
@@ -306,19 +319,14 @@ async function setCover(time, user=false) {
     try{await tmp.decode()}catch{if(rev===nextTime)set($('notice'),ru?'Рисунок не загрузился.':'The painting failed to load.');return}
   }
   if(rev!==nextTime)return;
-  const render=()=>{
-    if(rev!==nextTime)return;
-    if(user)updateAddress('time',time);
-    const changed=scene!==time||!image.hasAttribute('src');
-    scene=time;root.dataset.time=time;
-    if(changed){image.src=dest;window.sea.shift(scene)}
-    drawTown();
-    if(changed || user)seek(({day:.514,night:.465,keeper:.333})[scene]);
-    pan();
-  };
-  if(user && time!==scene && document.startViewTransition && window.sea.moving && !reader.open){
-    document.startViewTransition(render);
-  }else render();
+  if(user && time!==scene && window.sea.moving && !reader.open && image.animate)dissolve();
+  if(user)updateAddress('time',time);
+  const changed=scene!==time||!image.hasAttribute('src');
+  scene=time;root.dataset.time=time;
+  if(changed){image.src=dest;window.sea.shift(scene)}
+  drawTown();
+  if(changed || user)seek(({day:.514,night:.465,keeper:.333})[scene]);
+  pan();
 }
 function language(){
   root.lang=ru?'ru':'en';
