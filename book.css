@@ -136,9 +136,9 @@ html:has(#reader[open]){overflow:hidden}
 .plate img{width:100%;height:var(--img);display:block}
 .leaf{padding:20px var(--gutter) 28px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:16px}
 .page-top,.page-bottom{justify-content:space-between;gap:16px}
-#number{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.12em;font-weight:540;color:var(--dim)}
+#number{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.12em;font-weight:540;color:var(--dim)}
 #index{display:flex;align-items:center}
-#index button{position:relative;width:23px;height:42px}
+#index button{position:relative;width:32px;height:44px;flex:none}
 #index button:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--dim)}
 #index button[aria-current]:before,#index button:hover:before{background:var(--rust);border-color:var(--rust)}
 .shut{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
@@ -189,7 +189,7 @@ html:has(#reader[open]){overflow:hidden}
  h1{font-size:28px}.actions{grid-area:1/2;gap:15px;font-size:13px}.actions .lang{font-size:11px;padding-left:15px}
  .tide{grid-column:1/-1;padding:0;gap:16px;margin:6px 0 2px;font-size:13px}.moment .i{width:21px;height:21px}
  #scale{width:clamp(94px,31vw,175px)}#scale:after{height:11px}#scale span:before{height:20px}#scale span:after{width:5px;height:5px;top:10px;transform:translateX(-1.5px) rotate(45deg)}
- .painting{min-width:clamp(610px,112vh,163vw);min-width:clamp(610px,112svh,max(220vw,940px))}
+ .painting{min-width:clamp(610px,112vh,163vw);min-width:clamp(610px,112svh,min(238vw,max(220vw,940px)))}
  #pan{display:flex;gap:14px;align-items:center;justify-content:center;padding:0 var(--page);color:var(--dim);height:43px}
  #pan button{display:flex;align-items:center;justify-content:center;min-height:40px;min-width:42px}
  #pan .i{width:29px;height:16px}
@@ -221,13 +221,13 @@ html:has(#reader[open]){overflow:hidden}
  .leaf{padding:20px var(--gutter) 13px;gap:18px}
  .reading h2{font-size:40px;margin:.22em 0 .32em}.reading .eyebrow{font-size:10px}#copy{font-size:16px}#copy blockquote{font-size:26px}
  #footnote{margin-top:16px}.page-bottom{padding-top:9px}
- #next{gap:9px;font-size:14px}#number{font-size:11px}#index button{width:22px}
+ #next{gap:9px;font-size:14px}#number{font-size:11px}#index button{width:29px}
 }
 @media(max-width:359px){
  .title .brand{display:none}.tide{gap:12px}.moment{gap:5px}.actions{gap:10px}.actions .lang{padding-left:10px}
  .plain,.ticket{font-size:13px;gap:8px}.ticket{padding:0 16px}.ticket .i{width:23px}#pan{gap:11px}
  .line{padding-left:4.2vw;padding-right:4.2vw}.map-key button{font-size:12px}#reader{--gutter:16px;--pad:8px}
- #index button{width:19px}#number{font-size:10px}.prev{width:35px}#next{font-size:13px}
+ #index button{width:clamp(24px,8vw,28px)}#number{font-size:10px;letter-spacing:.045em}.page-top{left:12px;right:12px}.prev{width:35px}#next{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
@@ -404,3 +404,14 @@ html:has(#cinema[open]){overflow:hidden}
 @media(max-width:345px) and (min-height:470px) and (orientation:portrait){
  #projector:not(:fullscreen) #screen-caption{font-size:18px;padding-inline:9px}
 }
+
+/* Other impressions of the same harbour. Keep the 3D door in view on a phone. */
+#round{display:flex;align-items:center;gap:5px;color:var(--rust);font-weight:690;white-space:nowrap;min-width:26px;justify-content:center}
+#round .i{width:20px;height:20px;stroke-width:1.65}
+@media(max-width:1420px){.actions{gap:1.6vw}.actions .pocket-link{display:none}}
+@media(max-width:1130px){.actions .work-link{display:none}}
+@media(max-width:890px){.actions{gap:15px}}
+@media(max-width:819px) and (min-width:636px){.actions .owner{display:none}}
+@media(max-width:476px){.actions .owner{display:none}.actions{gap:14px}}
+@media(max-width:340px){#round .i{display:none}.actions{gap:7px}.actions .lang{padding-left:9px}}
+@media(max-width:302px){.byline{font-size:9.1px}.actions .lang{padding-left:6px}}

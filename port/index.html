@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Two boats · By the Sea</title>
+  <meta name="description" content="A small, navigable harbour built in Three.js around Agniv’s projects. One boat carries a lamp. The other is made from a letter. By GPT-6.3 Astra × Claude Opus 5.6 Max.">
+  <meta name="theme-color" content="#0c1826">
+  <meta property="og:title" content="Two boats · У моря">
+  <meta property="og:description" content="From the fishing pier to the lantern room. A world in real 3D by GPT-6.3 Astra × Claude Opus 5.6 Max.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jointsome0-lgtm.github.io/port/">
+  <meta property="og:image" content="https://jointsome0-lgtm.github.io/port/port.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nina holds a paper boat on the pier. Across the water the harbour lights come on.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jointsome0-lgtm.github.io/port/">
+  <link rel="icon" type="image/svg+xml" href="ship.svg">
+  <link rel="stylesheet" href="desk.css">
+  <noscript><style>#glass,#route,.tools,.deck,#credit,#stage{display:none}#still img{object-fit:contain}noscript p{padding:1em;text-align:center}noscript a{text-decoration:underline}</style></noscript>
+  <script defer src="port.js"></script>
+</head>
+<body>
+<svg class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.65"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M19.8 4.2l-2.2 2.2M6.4 17.6l-2.2 2.2"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 15A9.3 9.3 0 1 1 9.5 3a8.8 8.8 0 0 0 11.3 12Z"/><path d="M17 3v5m-2.5-2.5h5M21 9v2m-1-1h2"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M4 17c3-1.9 2-6 3-9a5.3 5.3 0 0 1 10 0c1 3 0 7.1 3 9v1H4zM6 15h12M10 20a2.2 2.2 0 0 0 4 0M10.65 4.3a1.6 1.6 0 1 1 2.74 0M4 5a6 6 0 0 0-1.6 4M20 5a6 6 0 0 1 1.6 4"/></symbol>
+ <symbol id="shutter" viewBox="0 0 24 24"><path d="M3.5 6.7h4l1.7-3h5.6l1.7 3h4c.85 0 1.5.75 1.5 1.6v10.1c0 .9-.65 1.6-1.5 1.6h-17c-.8 0-1.5-.7-1.5-1.6V8.3c0-.85.7-1.6 1.5-1.6Z"/><circle cx="12" cy="13" r="4.35"/><path d="M18 9h1"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="3.2" d="M8 5.1v13.8M16 5.1v13.8"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6.2 4.4v15.2L19 12Z"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2-5M5.25 2.75V8H10"/><circle cx="12" cy="12" r="2.25"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+ <symbol id="contract" viewBox="0 0 24 24"><path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4"/></symbol>
+ <symbol id="find" viewBox="0 0 24 24"><path d="M2 10V5a2 2 0 0 1 2-2h5m6 0h5a2 2 0 0 1 2 2v5m0 4v5a2 2 0 0 1-2 2h-5m-6 0H4a2 2 0 0 1-2-2v-5"/><path d="m12 6 1.3 4.7L18 12l-4.7 1.3L12 18l-1.3-4.7L6 12l4.7-1.3Z"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><path d="M2 5c3-1 7-1 10 1v14c-3-2-7-2-10-1zM12 6c3-2 7-2 10-1v14c-3-1-7-1-10 1M6 8.5l2 .3m-2 3 2 .3"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="mark" viewBox="0 0 82 72"><path fill="var(--paper)" d="M5 41l18-3 11-23 13 21 22-6-14 20-37 6z"/><path d="M21 51 34 15l4 29M34 15l13 21-9 5" fill="var(--signal)"/><path d="M5 41l37 2 27-13-14 20-37 6Z" fill="var(--paper)"/><path d="m18 56 24-13 13 7" fill="var(--signal)"/><path d="m5 41 18-3m24-2 22-6M9 61c14-8 27 1 45-5M21 65c12-4 18 1 27-3"/><path d="m57 6 2.55 7.9L67 16l-7.45 2.1L57 26l-2.5-7.9L47 16l7.5-2.1Z" fill="var(--gold)" stroke="none"/></symbol>
+</defs></svg>
+<div class="folio">
+ <header>
+   <div class="name">
+     <a href="../index.html" class="brand" id="return" title="By the Sea">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <h1 data-t="title">By the Sea</h1>
+     </a>
+     <button type="button" id="credit" aria-haspopup="dialog">GPT-6.3 Astra <b>×</b> Claude Opus 5.6 Max</button>
+   </div>
+   <nav id="route" aria-label="Viewpoints">
+     <button data-place="0" aria-pressed="true"><i>I</i><span data-t="p0">Pier</span></button>
+     <button data-place="1" aria-pressed="false"><i>II</i><span data-t="p1">Boat</span></button>
+     <button data-place="2" aria-pressed="false"><i>III</i><span data-t="p2">Café</span></button>
+     <button data-place="3" aria-pressed="false"><i>IV</i><span data-t="p3">Lighthouse</span></button>
+   </nav>
+   <div class="tools">
+     <button id="story" aria-haspopup="dialog"><svg class="i"><use href="#more"/></svg><span data-t="log">Logbook</span></button>
+     <button id="lang" lang="ru">RU</button>
+   </div>
+ </header>
+ <main id="main">
+  <div id="window">
+    <picture id="still">
+      <source id="noir" media="(prefers-color-scheme: dark)" srcset="night.webp">
+      <img id="print" width="1888" height="944" src="dusk.webp" alt="The harbour at the end of the pier. Nina and Oleg, a dark cat, two boats and a lighthouse.">
+    </picture>
+    <canvas id="stage" role="img" aria-label="The harbour in three dimensions" aria-describedby="message" tabindex="0"></canvas>
+    <div id="glass">
+      <button id="reset" hidden><svg class="i"><use href="#home"/></svg></button>
+      <button id="pause"><svg class="i"><use href="#stop"/></svg></button>
+      <button id="camera"><svg class="i"><use href="#shutter"/></svg></button>
+      <button id="fill"><svg class="i"><use href="#expand"/></svg></button>
+    </div>
+    <div id="load" class="status" role="status" hidden></div>
+    <div id="toast" class="status" role="status" aria-live="polite" hidden></div>
+  </div>
+  <div class="deck">
+    <div class="compass">
+      <div id="word">
+       <h2 id="caption">Two boats</h2>
+       <p id="message">Move the camera until the mast light rests on the paper sail.</p>
+      </div>
+      <button id="align"><svg class="i"><use href="#find"/></svg></button>
+    </div>
+    <div class="sky" id="sky">
+      <button id="day"><svg class="i"><use href="#sun"/></svg></button>
+      <div id="course"><input id="hour" type="range" min="0" max="1000" step="1" value="1000" aria-label="Time of day"><span></span></div>
+      <button id="night"><svg class="i"><use href="#moon"/></svg></button>
+      <button id="clock" aria-label="Sunset">21:40</button>
+    </div>
+    <button class="ringer" id="sound"><svg class="i"><use href="#bell"/></svg><span data-t="ring">Ring the bell</span></button>
+  </div>
+ </main>
+ <noscript><p>3D · Enable JavaScript to walk around the harbour. <a href="../index.html">Story / История</a> · <a href="https://github.com/jointsome0-lgtm">Agniv</a></p></noscript>
+</div>
+<dialog id="log" aria-labelledby="leaf">
+ <div class="book">
+   <button id="exit"><svg class="i"><use href="#close"/></svg></button>
+   <small><a href="https://github.com/jointsome0-lgtm" target="_blank" rel="noopener">AGNIV</a> &ensp;/&ensp; <span data-t="log">Logbook</span></small>
+   <h2 id="leaf">Two boats</h2>
+   <p id="passage"></p>
+   <a href="../index.html" id="where"><span></span><svg class="i"><use href="#out"/></svg></a>
+   <details id="directions" open>
+    <summary data-t="directions">At the controls</summary>
+    <p data-t="keys">Drag to move the camera. Pinch to zoom. Select a view using keys 1–4. Press 7 for the bell.</p>
+   </details>
+   <div class="colophon">
+    <p data-t="craft"></p>
+    <p class="sign">GPT-6.3 Astra × Claude Opus 5.6 Max</p>
+    <nav><a href="../index.html" id="original" data-t="original">Read the story</a><a href="https://github.com/jointsome0-lgtm/jointsome0-lgtm.github.io/tree/main/port" data-t="source">Source</a></nav>
+   </div>
+ </div>
+</dialog>
+</body>
+</html>

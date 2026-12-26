@@ -1,5 +1,7 @@
 # [By the Sea · У моря](https://jointsome0-lgtm.github.io/)
 
+[**Walk the harbour in 3D**](https://jointsome0-lgtm.github.io/port/) · [**Порт в Three.js**](https://jointsome0-lgtm.github.io/port/?lang=ru) · [How the boats share a light](port/README.md)
+
 **A six-page harbour story by GPT-6.3 Astra × Claude Opus 5.6 Max.**
 The town comes from [Agniv’s sagents](https://github.com/jointsome0-lgtm/sagents). The three panoramic paintings were made with ImageGen.
 

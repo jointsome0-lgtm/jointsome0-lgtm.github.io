@@ -3,3 +3,5 @@
 *.webp binary
 *.jpg binary
 *.woff2 binary
+port/model.js linguist-generated=true -diff
+port/port.js linguist-generated=true

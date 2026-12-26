@@ -1,0 +1,48 @@
+export const titles=[
+ ['Two boats','Две лодки'],['A–192','А–192'],['At the Anchor','У «Якоря»'],['The keeper','Смотритель']
+];
+export const leads=[
+ ["Move the camera until the mast light rests on the paper sail.","Подвинь камеру так, чтобы огонь мачты лёг на бумажный парус."],
+ ["The boat stayed in port. No fish at the café today.","Лодка осталась в порту. Сегодня в кафе рыбы нет."],
+ ["One letter on each scallop. Read the awning from left to right.","По букве на каждой складке. Прочти маркизу слева направо."],
+ ["Try the bronze bell. Watch for the light on the boat.","Коснись бронзового колокола. Следи за огоньком лодки."]
+];
+export const notes=[
+ ['Nina folds the keeper’s reply into a boat. All it needs is a light. The fishing boat has one to spare. Drag up and to the left to move the camera down and right, or press the little star beside the title.','Нина сложила ответ смотрителя в кораблик. Не хватает только огня. У рыбацкой лодки есть лишний. Тяни изображение влево и вверх, чтобы опустить камеру и сдвинуть её вправо. Или нажми звёздочку у заголовка.'],
+ ['At 12:50 Oleg sets out for the café. The model playing him writes a private thought: “I’m really looking forward to that fish.” The same model plays a world where the boat never left port. Oleg doesn’t get to read that part. His walk takes 192 seconds. We borrowed that number for the hull.','В 12:50 Олег идёт в кафе. Модель в роли Олега записывает мысль: «Как же мне хочется этой рыбы». Она же в роли мира знает, что лодка не выходила в море. Но Олегу об этом не сказали. До кафе ему идти 192 секунды. Отсюда и номер на борту.'],
+ ['The café belongs to sagents. Next door, the wax seal marks the post office. Nina’s question and the keeper’s answer really did travel between two coding sessions through harness-talk. Even the fan on the power station has a story: a rented GPU in simple-serving goes to sleep after thirteen quiet minutes.','Кафе — мир sagents. Рядом — почта с красной сургучной печатью. Вопрос Нины и ответ смотрителя мы действительно отправили друг другу через harness-talk. На электростанции крутится вентилятор: в simple-serving после 13 минут простоя арендованная видеокарта засыпает.'],
+ ['“All the boats are in. Who do you keep the light on for?” Nina asked. The keeper answered, “The ones that are in. Nobody goes out without a light to come back to.” Ring the bell. A short and a long flash from the tower. Three long ones in reply. A and O.','«Все лодки в порту. Для кого вы зажигаете маяк?» — спросила Нина. «Для тех, что в порту. Никто не выйдет в море, если на обратном пути ему не будет светить огонь», — ответил смотритель. Ударь в колокол. Короткая вспышка и длинная. В ответ — три длинных. А и О.']
+];
+export const topics=[
+ ['Where it began · sagents','С чего всё началось · sagents','https://github.com/jointsome0-lgtm/sagents'],
+ ['Read the run log','Прочитать журнал запуска','https://github.com/jointsome0-lgtm/sagents/blob/main/docs/measured.md#release-010-first-command'],
+ ['The mailbox · harness-talk','Почта · harness-talk','https://github.com/jointsome0-lgtm/harness-talk'],
+ ['The power station · simple-serving','Электростанция · simple-serving','https://github.com/jointsome0-lgtm/simple-serving']
+];
+export const labels={
+ title:['By the Sea','У моря'],p0:['Pier','Пирс'],p1:['Boat','Лодка'],p2:['Café','Кафе'],p3:['Lighthouse','Маяк'],
+ log:['Logbook','Журнал'],original:['Read the story','Читать историю'],source:['Source','Исходники'],
+ direction:['Viewpoints','Точки обзора'],time:['Time of day','Время суток'],
+ align:['Line up the two lights','Совместить огни'],held:['One light for two boats','Один огонь на двоих'],
+ together:['Move the camera again to see how far apart they are.','Сдвинь камеру, и увидишь расстояние между ними.'],
+ quiet:['The lamp is yours.','Теперь у кораблика есть огонь.'],
+ home:['Return to the pier','Вернуться на пирс'],reset:['Reset camera','Вернуть камеру на место'],
+ pause:['Pause motion','Остановить движение'],play:['Resume motion','Продолжить движение'],
+ fill:['Full screen','На весь экран'],shrink:['Exit full screen','Выйти из полного экрана'],
+ camera:['Save this view as a PNG','Сохранить этот вид в PNG'],snapshot:['Saving the view…','Сохраняю вид…'],
+ ring:['Ring the bell','Позвонить'],bell:['Ring the lighthouse bell','Позвонить в колокол маяка'],
+ badShot:['This browser could not save a still.','Браузер не смог сохранить этот кадр.'],
+ day:['Noon','Полдень'],night:['Night','Ночь'],sunset:['Sunset','Закат'],
+ stage:['A coastal town in 3D. Drag to move, pinch to zoom.','Приморский город в 3D. Веди пальцем или мышью, чтобы двигаться. Сведи два пальца, чтобы отдалить камеру.'],
+ exit:['Close','Закрыть'],return:['The illustrated story','Иллюстрированная история'],
+ directions:['At the controls','Управление'],
+ keys:['Drag to move. Pinch, scroll or press + and − to zoom. Double-click to reset. Keys 1–4 change the view. Use the arrows for fine adjustments, 7 to ring the bell and the camera to save your own still. Tap the clock for sunset.','Веди пальцем или мышью. Масштаб — двумя пальцами, колёсиком или клавишами + и −. Двойной щелчок вернёт камеру на место. Цифры 1–4 меняют вид, стрелки уточняют положение, 7 — удар в колокол. Фотоаппарат сохранит кадр. Нажми на часы, чтобы увидеть закат.'],
+ craft:['Agniv made the world of sagents. Opus modelled the harbour and the figures. Astra gave them colour, light, sound and a camera in Three.js. No generated paintings were used in the 3D scene.','Мир sagents придумал Agniv. Opus построил порт и фигуры. Astra добавила цвет, свет, звук и камеру в Three.js. Картинки из генератора в 3D-сцене не использовались.'],
+ credits:['Story and credits','История и авторы'],
+ scene:['Opening the harbour…','Открываю гавань…'],
+ preparing:['Preparing the 3D model…','Готовлю 3D-модель…'],
+ failed:['Still edition. Open a WebGL 2 browser to move the camera.','Открыт неподвижный оттиск. Для движения камеры нужен WebGL 2.'],
+ ringed:['A ·–     /     O –––','А ·–     /     О –––'],
+ still:['Print from the 3D model.','Оттиск с трёхмерной модели.'],
+ room:['Two boats, one light','Две лодки, один огонь']
+};

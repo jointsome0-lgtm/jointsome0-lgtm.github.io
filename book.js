@@ -11,6 +11,7 @@ const world = 'sagents/blob/main/examples/seaside-cafe.json';
 const github = 'jointsome0-lgtm.github.io';
 const dict = {
   title:['By the Sea','У моря'],
+  round:['Walk the 3D harbour','Прогуляться по гавани в 3D'],
   press:['Pocket edition · in Russian','Карманное издание'],
   paperTitle:['A harbour in your pocket','Гавань в кармане'],
   booklet:['Print','Книжка'],
@@ -170,8 +171,10 @@ function showGuide(on) {
   set($('guide').lastElementChild,tr(guide?'hide':'guide'));
   clearTip();
 }
-const widthRatio=()=>scroller.clientWidth/painting.clientWidth;
-const initialView=()=>({day:.514,night:.465,keeper:.333})[scene];
+const widthRatio=()=>painting.clientWidth?scroller.clientWidth/painting.clientWidth:1;
+// Keep the whole painted word on the awning and the tower above it in frame.
+// On a phone that puts the walker on the left third, with room for the towel.
+const initialView=()=>({day:Math.max(.514,.787-widthRatio()/2),night:.465,keeper:.333})[scene];
 let aim=initialView(),oldWindow=0,oldPainting=0;
 function seek(t, smooth=false) {
   aim=Math.min(1,Math.max(0,t));
@@ -283,6 +286,7 @@ function drawTown(){
   const [quote,by]=({day:['fish','oleg'],night:['letter','nina'],keeper:['replyShort','keeperName']})[scene];
   set($('quote'),tr(quote));set($('who'),tr(by));
   image.alt=tr(scene+'Alt');
+  $('round').href='port/index.html?lang='+root.lang+'&time='+(scene==='keeper'?'night&view=light':scene);
   all('.moment').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hour===root.dataset.time)));
   scroller.setAttribute('aria-describedby','use');
   document.querySelector('meta[name="theme-color"]').content=scene!=='day'?'#0a1928':'#fbf7ed';
