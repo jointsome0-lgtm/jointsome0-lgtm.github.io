@@ -19,9 +19,10 @@
   <link rel="canonical" href="https://jointsome0-lgtm.github.io/">
   <link rel="icon" type="image/svg+xml" href="boat.svg">
   <script src="setting.js?v=2133.1"></script>
-  <link rel="stylesheet" href="book.css?v=2133.1">
-  <script src="water.js?v=2133.1" defer></script>
-  <script src="book.js?v=2133.1" defer></script>
+  <link rel="stylesheet" href="book.css?v=cinema">
+  <script src="water.js?v=cinema" defer></script>
+  <script src="book.js?v=cinema" defer></script>
+  <script src="cinema.js?v=cinema" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" fill="none" aria-hidden="true" focusable="false">
@@ -48,6 +49,14 @@
     </symbol>
     <symbol id="bell" viewBox="0 0 28 28"><path d="M4 21C11 16 3 7 14 6C25 7 17 16 24 21ZM11 6A3 3 0 1 1 17 6M11 22A3 3 0 0 0 17 22M8 17H20M10 14Q10 10 12 10"/></symbol>
     <symbol id="envelope" viewBox="0 0 28 28"><path d="M2 6H26V22H2ZM3 7L14 16L25 7M3 21L11 14M17 14L25 21"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 4V20M17 4V20" stroke-width="4" stroke-linecap="butt"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9H6L11 5V19L6 15H2ZM15 8Q19 12 15 16M18 5Q25 12 18 19"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M2 9H6L11 5V19L6 15H2ZM16 9L22 15M16 15L22 9"/></symbol>
+    <symbol id="wide" viewBox="0 0 24 24"><path d="M9 4H3V10M15 4H21V10M21 14V20H15M9 20H3V14"/></symbol>
+    <symbol id="small" viewBox="0 0 24 24"><path d="M3 9H9V3M15 3V9H21M15 21V15H21M3 15H9V21"/></symbol>
+    <symbol id="keep" viewBox="0 0 24 24"><path d="M3 15V20H21V15M12 3V15M7 10L12 15L17 10"/></symbol>
+    <symbol id="projection" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.6"/><path d="M10 8.2L18 13L10 17.8Z" stroke-width="1.2"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
     <symbol id="mark" viewBox="0 0 56 56"><path d="M28 1L31.5 21L44 12L35 24L55 28L35 32L44 44L31.5 35L28 55L24.5 35L12 44L21 32L1 28L21 24L12 12L24.5 21Z" fill="currentColor"/></symbol>
   </defs>
@@ -101,6 +110,7 @@
       </div>
       <div class="buttons js-only">
         <button type="button" id="guide" class="plain" aria-expanded="false" aria-controls="key"><svg class="i"><use href="#map"/></svg><span data-t="guide">Explore</span></button>
+        <a class="plain" id="watch" aria-label="Watch the film, 48 seconds" aria-haspopup="dialog" href="film/bel-en.mp4"><svg class="i" aria-hidden="true"><use href="#projection"/></svg>0:48</a>
         <button type="button" class="ticket" id="start"><span data-t="start">Read the story</span><svg class="i"><use href="#arrow"/></svg></button>
       </div>
     </div>
@@ -178,6 +188,37 @@
         <button type="button" id="next"><span></span><svg class="i"><use href="#arrow"/></svg></button>
       </div>
     </article>
+  </div>
+</dialog>
+<dialog aria-labelledby="film-title" id="cinema">
+  <div id="projector">
+    <div class="screen-top">
+      <div id="film-title" data-t="title">By the Sea</div>
+      <div class="film-maker">GPT-6.3 Astra <span>×</span> Claude Opus 5.6 Max</div>
+      <div class="screen-links">
+        <button id="translation" type="button">RU</button>
+        <a href="film/bel-en.mp4" id="save-film" download="by-the-sea.mp4"><svg class="i"><use href="#keep"/></svg></a>
+        <button id="exit-film" type="button"><svg class="i"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div id="projection-window">
+      <video id="movie" width="1920" height="1080" playsinline preload="none" tabindex="-1"></video>
+      <button id="first-frame" type="button" autofocus>
+        <img id="film-poster" alt="" width="1774" height="887">
+        <span><svg class="i"><use href="#triangle"/></svg></span>
+      </button>
+      <span id="film-message" hidden role="status"></span>
+    </div>
+    <div class="rail">
+      <div id="screen-caption" aria-live="polite" aria-atomic="true"><span></span></div>
+      <div class="transport">
+      <button type="button" id="run-film"><svg class="i"><use href="#triangle"/></svg></button>
+      <input id="scrub" type="range" min="0" max="48" step=".1" value="0">
+      <span id="elapsed">0:00</span>
+      <button type="button" id="audio"><svg class="i"><use href="#speaker"/></svg></button>
+      <button type="button" id="expand"><svg class="i"><use href="#wide"/></svg></button>
+      </div>
+    </div>
   </div>
 </dialog>
 </body>

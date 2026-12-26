@@ -147,9 +147,10 @@
       }
     }
   }
+  const projecting=()=>document.getElementById("cinema")?.open;
   function draw(ts) {
     frame=0;
-    if (!inView || document.hidden) return;
+    if (!inView || document.hidden || projecting()) return;
     const elapsed=(ts-ringing)/1000;
     if(ts-last>43) {
       ctx.clearRect(0,0,w,h);
@@ -168,6 +169,7 @@
   new ResizeObserver(resize).observe(painting);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(inView)queue()}).observe(canvas);
   document.addEventListener('visibilitychange',queue);
+  document.getElementById('cinema')?.addEventListener('close',queue);
   resize();
   // Bronze: a low hum, a slightly flat prime, a minor third, nominal and short high partials.
   // Each mode has its own decay. No downloads or microphone; only started by a gesture.

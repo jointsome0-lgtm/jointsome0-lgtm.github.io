@@ -171,7 +171,10 @@ function showGuide(on) {
   clearTip();
 }
 const widthRatio=()=>scroller.clientWidth/painting.clientWidth;
+const initialView=()=>({day:.514,night:.465,keeper:.333})[scene];
+let aim=initialView(),oldWindow=0,oldPainting=0;
 function seek(t, smooth=false) {
+  aim=Math.min(1,Math.max(0,t));
   const x=t*painting.clientWidth-scroller.clientWidth/2;
   scroller.scrollTo({left:x,behavior:(smooth && window.sea.moving)?'smooth':'instant'});
 }
@@ -218,7 +221,7 @@ function signal(delay) {
   // Keep the lamps in view on a phone. A finger on the paper always takes priority.
   function sail(ts){
     const t=(ts-start)/1000-delay;
-    if(!window.sea.moving||t>7||reader.open||document.hidden)return stopSignal();
+    if(!window.sea.moving||t>7||reader.open||$('cinema').open||document.hidden)return stopSignal();
     if(viewport+.5<width) {
       const x=t<1.49 ? left+(from-left)*pace((t+delay)/(.37+delay))
                     : t<5.37 ? from+(to-from)*pace((t-1.49)/1.06)
@@ -325,7 +328,7 @@ async function setCover(time, user=false) {
   scene=time;root.dataset.time=time;
   if(changed){image.src=dest;window.sea.shift(scene)}
   drawTown();
-  if(changed || user)seek(({day:.514,night:.465,keeper:.333})[scene]);
+  if(changed || user)seek(initialView());
   pan();
 }
 function language(){
@@ -336,7 +339,7 @@ function language(){
   for(const el of all('[data-title]'))el.title=tr(el.dataset.title);
   set($('lang'),ru?'EN':'RU');$('lang').lang=ru?'en':'ru';$('lang').title=ru?'English':'Русский';
   $('fold').href='print/'+(ru?'fold':'fold-en')+'.svg';
-  drawTown();setMotion();pan();
+  drawTown();setMotion();pan();document.dispatchEvent(new Event('harbourlanguage'));
 }
 function leave(redirect=false){
   if(reader.open)reader.close();
@@ -448,10 +451,21 @@ for(const b of all('[data-pan]'))b.addEventListener('click',()=>{
  const delta=+b.dataset.pan;
  seek((scroller.scrollLeft+scroller.clientWidth*(.5+.7*delta))/painting.clientWidth,true);
 });
-scroller.addEventListener('scroll',()=>{pan();if(!document.activeElement?.matches('.spot:focus-visible'))clearTip()},{passive:true});
-new ResizeObserver(()=>{pan()}).observe(scroller);
+scroller.addEventListener('scroll',()=>{
+  if(widthRatio()<.98&&oldWindow===scroller.clientWidth&&oldPainting===painting.clientWidth)
+    aim=(scroller.scrollLeft+oldWindow/2)/oldPainting;
+  pan();if(!document.activeElement?.matches('.spot:focus-visible'))clearTip();
+},{passive:true});
+// When a phone rotates, keep the object the reader was looking at, not a stale pixel offset.
+const framing=new ResizeObserver(()=>{
+  if(oldWindow!==scroller.clientWidth||oldPainting!==painting.clientWidth){
+    oldWindow=scroller.clientWidth;oldPainting=painting.clientWidth;
+    seek(aim);pan();
+  }
+});
+framing.observe(scroller);framing.observe(painting);
 document.addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||$('cinema').open)return;
   if(reader.open) {
     if(e.key==='7'&&page===3&&!e.repeat){ring();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
